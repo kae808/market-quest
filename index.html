@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging, simple words a 6-year-old (with a grown-up) can follow.
+   IDEA: a farmers-market stall: striped awning, kraft-paper ground, wooden crate cards, a badge sash.
+   PICTURE: the team's own avatar art, large; badges that colour in as stations are finished.
+   COLOUR and TYPE: kraft #f4ead6, leaf green #2f6b3f, papaya #e8743b, banana #f2c94c; Baloo 2 + Nunito.
+   LAYOUT: one phone-sized column, big tap targets, one task per screen. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4ead6,#1f2a22);--card:light-dark(#fffaf0,#2a372d);--ink:light-dark(#2b2a24,#f3ecdc);
+--soft:light-dark(#6b6352,#c9bfa8);--leaf:light-dark(#2f6b3f,#7cc28d);--leafbg:light-dark(#2f6b3f,#3d7a4d);
+--papaya:#e8743b;--banana:#f2c94c;--line:light-dark(#e2d5b8,#3c4a3f);--grey:light-dark(#d9d2c2,#45514a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .3em}
+h1{font-size:clamp(38px,9vw,52px);color:var(--leaf)}h2{font-size:32px;color:var(--leaf)}h3{font-size:21px}
+p{margin:.3em 0 .8em}
+.awning{height:46px;background:repeating-linear-gradient(90deg,var(--papaya) 0 40px,#fff6e4 40px 80px);
+ -webkit-mask:radial-gradient(22px 14px at 20px 100%,#0000 98%,#000) 0 0/40px 100% repeat-x;mask:radial-gradient(22px 14px at 20px 100%,#0000 98%,#000) 0 0/40px 100% repeat-x;}
+.top{display:flex;align-items:center;gap:8px;padding:6px max(4vw,14px);background:var(--leafbg);color:#fff}
+.top b{font-family:"Baloo 2";font-size:20px;flex:1;white-space:nowrap}
+.ibtn{min-height:44px;padding:0 12px;white-space:nowrap;border-radius:22px;border:2px solid #fff6;background:transparent;color:#fff;font:700 15px Nunito;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ibtn.home{border:0;padding:0 4px;font:800 20px "Baloo 2",Nunito,sans-serif}
+.ibtn[aria-pressed=true]{background:#fff;color:var(--leafbg)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:0;border-radius:26px;background:var(--papaya);color:#fff;font:800 19px Nunito;cursor:pointer;box-shadow:0 4px 0 #b5521f}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b5521f}
+.btn.ghost{background:transparent;color:var(--leaf);box-shadow:none;border:2px solid var(--leaf)}
+.btn[disabled]{background:var(--grey);box-shadow:none;color:var(--soft);cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--banana);outline-offset:3px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 14px}
+.hero img{width:100%;border-radius:14px;display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:520px){.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pick{position:relative;border:3px solid var(--line);background:var(--card);border-radius:18px;padding:8px;cursor:pointer;text-align:center;font:800 16px Nunito;color:var(--ink);min-height:44px}
+.pick img{width:100%;border-radius:12px;display:block}
+.pick[aria-pressed=true]{border-color:var(--papaya);background:light-dark(#fff1e6,#3b3326)}
+.pick[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--papaya);color:#fff;font-size:17px;line-height:28px}
+.pick small{display:block;font-weight:600;color:var(--soft);font-size:14px}
+.fruit img{width:min(104px,90%);aspect-ratio:1;display:block;margin:2px auto 4px;border-radius:0}
+input[type=text]{width:100%;font:700 18px Nunito;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:50px}
+.say{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fff6d6,#3a3624);border-radius:16px;padding:12px 14px;margin:10px 0;font-weight:700}
+.say::before{content:"";flex:none;width:26px;height:26px;margin-top:2px;background:var(--papaya);-webkit-mask:var(--bubble) center/contain no-repeat;mask:var(--bubble) center/contain no-repeat}
+:root{--bubble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E")}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Nunito;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--leafbg);border-color:var(--leafbg);color:#fff}
+.bar{height:16px;border-radius:8px;background:var(--grey);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#d64545,var(--papaya),var(--banana),#4caf6a,#7a5bb5);transition:width .4s}
+.station{display:flex;gap:14px;align-items:center;width:100%;text-align:left;cursor:pointer;color:var(--ink)}
+.station .txt{flex:1}.station small{color:var(--soft);font-weight:700}
+.badge{flex:none;width:72px;height:72px;display:block}
+.badge.off{filter:grayscale(1) opacity(.45)}
+.sash{display:grid;grid-template-columns:repeat(4,64px);justify-content:center;align-items:center;gap:12px;margin:12px 0}
+.sash .badge{width:64px;height:64px}
+.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-30deg)}100%{transform:none}}
+.plus{position:fixed;pointer-events:none;font:800 24px "Baloo 2";color:var(--papaya);animation:up .8s forwards}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop,.plus{animation:none}.bar i{transition:none}}
+.check{display:flex;gap:12px;align-items:center;padding:12px;border:2px dashed var(--leaf);border-radius:14px;font-weight:700;cursor:pointer;margin:12px 0}
+.check input{width:26px;height:26px;accent-color:var(--leafbg)}
+.prize{text-align:center;border:3px dashed var(--papaya)}
+.code{font:800 40px "Baloo 2";letter-spacing:.06em;color:var(--papaya)}
+.note{font-size:14px;color:var(--soft)}
+ul{padding-left:1.2em}li{margin:.3em 0}
+.back{background:none;border:0;color:var(--leaf);font:800 16px Nunito;cursor:pointer;min-height:44px;padding:0}
+</style>
+</head>
+<body>
+<div class="top"><button class="ibtn home" id="homeBtn" title="Go to the home screen">Market Quest</button><span style="flex:1"></span>
+ <button class="ibtn" id="audioBtn" aria-pressed="false" title="Read screens out loud">Read to me</button>
+ <button class="ibtn" id="adultBtn">Grown-ups</button></div>
+<div class="awning" aria-hidden="true"></div>
+<main id="app" aria-live="polite"></main>
+<script>
+{
+const AV={farmer:"Frankie the Farmer",rancher:"Riley the Rancher",fisher:"River the Fisher",hunter:"Hollis the Hunter"};
+const AVL={farmer:"Farmer",rancher:"Rancher",fisher:"Fisher",hunter:"Hunter"};
+// Foods commonly grown in Hawaiʻi; colour drives the little drawing
+const FOOD=[["ʻUlu","breadfruit","ulu"],["Kalo","taro","kalo"],["Papaya","","papaya"],["Apple banana","maiʻa","banana"],["Lilikoʻi","passion fruit","lilikoi"],["Avocado","","avocado"],["Mango","","mango"],["ʻUala","sweet potato","uala"],["Pineapple","halakahiki","pineapple"],["Ginger","","ginger"],["Dragon fruit","","dragonfruit"],["Lettuce","","lettuce"]];
+// To use your own art: replace img/food/<name>.svg with a file of the same name, or change ".svg" below.
+const foodImg=f=>`<img src="img/food/${f[2]}.svg" alt="" loading="lazy">`;
+const STN=[
+ {id:"s1",t:"Local Lookout",where:"Produce stand",c:"#d64545",ic:"leaf"},
+ {id:"s2",t:"Talk to a Grower",where:"Produce, meat or fish booth",c:"#e8743b",ic:"talk"},
+ {id:"s3",t:"Sense Explorer",where:"Food booth",c:"#4caf6a",ic:"nose"},
+ {id:"s4",t:"ʻOhana Choice",where:"Anywhere at the market",c:"#7a5bb5",ic:"basket"}];
+const QS=["What is your favorite thing to grow or harvest?","Did you grow this yourself?","Where on the island is your farm?","How do you know when it is ready to pick?","How do you like to eat it?"];
+const SENSE=["Look","Smell","Touch","Taste","Listen"];
+const WORDS=["Sweet","Sour","Juicy","Crunchy","Soft","Sticky","Bumpy","Smooth","Spicy","Salty","Fresh","ʻOno!"];
+const WYR=[["Fresh pineapple","Juicy mango"],["Poi","Sweet potato"],["Lilikoʻi juice","Coconut water"],["Banana bread","Papaya with lime"]];
+const KEY="mq-save-v1";
+let S={screen:"home",av:null,name:"",done:{},found:[],who:null,qs:[],ok2:false,local3:false,senses:[],words:[],wyr:{},take:null,ok4:false,code:"",audio:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById("app");
+const who=()=>S.name?esc(S.name):"friend";
+const nDone=()=>STN.filter(s=>S.done[s.id]).length;
+
+const SEAL=(()=>{let d="";for(let k=0;k<32;k++){const a=k*Math.PI/16-Math.PI/2,r=k%2?31.5:35;d+=(k?"L":"M")+(36+r*Math.cos(a)).toFixed(2)+" "+(36+r*Math.sin(a)).toFixed(2)}return d+"Z"})();
+function badgeSvg(s,on){
+ const c=s.c,ic={leaf:'<path d="M24 47C24 33 33 25 48 25 47 39 39 47 24 47z" fill="#fff"/><path d="M28 43 42 30" stroke="'+c+'" stroke-width="2.6" stroke-linecap="round"/>',
+  talk:'<rect x="21" y="25" width="30" height="19" rx="6" fill="#fff"/><path d="M29 43l-3 7 9-7z" fill="#fff"/><circle cx="29" cy="34.5" r="2.2" fill="'+c+'"/><circle cx="36" cy="34.5" r="2.2" fill="'+c+'"/><circle cx="43" cy="34.5" r="2.2" fill="'+c+'"/>',
+  nose:'<circle cx="36" cy="36" r="13" fill="#fff"/><circle cx="31.5" cy="33.5" r="2.3" fill="'+c+'"/><circle cx="40.5" cy="33.5" r="2.3" fill="'+c+'"/><path d="M30.5 39.5q5.5 5 11 0" stroke="'+c+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+  basket:'<path d="M28 33q8-13 16 0" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M21 33h30l-4 14H25z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M31 36v8M36 36v8M41 36v8" stroke="'+c+'" stroke-width="2" stroke-linecap="round"/>'}[s.ic];
+ return `<svg class="badge ${on?"":"off"}" viewBox="0 0 72 72" role="img" aria-label="${s.t} badge ${on?"earned":"not yet earned"}"><path d="${SEAL}" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="2.5 3.5"/>${ic}</svg>`}
+function sash(){return `<div class="sash">${STN.map(s=>badgeSvg(s,S.done[s.id])).join("")}</div>`}
+
+const V={
+home:()=>`<h1>Market Quest</h1>
+ <p>A treasure hunt for keiki and their ʻohana at the farmers market. Look, ask, taste, and earn four badges!</p>
+ <div class="hero">${Object.keys(AV).map(k=>`<img src="img/${k}.webp" alt="${AV[k]}">`).join("")}</div>
+ <div class="row"><button class="btn" data-go="avatar">${S.av?"Keep playing":"Start here"}</button>${S.av?'<button class="btn ghost" data-act="reset">Start over</button>':""}</div>
+ <p class="note">Takes about 20–30 minutes. Play together with a grown-up.</p>`,
+avatar:()=>`<button class="back" data-go="home">‹ Back</button><h2>Pick your helper</h2>
+ <p>Everyone in the food system helps bring food to your table. Who will you be today?</p>
+ <div class="grid">${Object.keys(AV).map(k=>`<button class="pick" data-av="${k}" aria-pressed="${S.av===k}"><img src="img/${k}.webp" alt="">${AV[k]}</button>`).join("")}</div>
+ <div class="card"><label for="nm"><h3>What's your name?</h3></label><input type="text" id="nm" maxlength="16" placeholder="Type your name" value="${esc(S.name)}" autocomplete="off"></div>
+ <div class="row"><button class="btn" data-go="howto" ${S.av?"":"disabled"}>Next</button></div>`,
+howto:()=>`<button class="back" data-go="avatar">‹ Back</button>
+ <div class="station"><img src="img/${S.av}.webp" alt="" style="width:96px;border-radius:14px"><div class="txt"><h2>Aloha, ${who()}!</h2><p>You are on a quest as ${AVL[S.av].toLowerCase()} ${who()}.</p></div></div>
+ <div class="card"><h3>How to play</h3><ul>
+ <li>There are <b>4 stations</b> at the market.</li>
+ <li>At each one, do the challenge in real life, then tap in the game.</li>
+ <li>Each station gives you a <b>badge</b>. Grey badges turn bright when you finish.</li>
+ <li>Get all 4 badges and show your screen at the <b>info booth</b> for a prize!</li></ul>
+ <p class="note">Tap “Read to me” at the top to hear any screen out loud.</p></div>${sash()}
+ <div class="row"><button class="btn" data-go="map">Let's go!</button></div>`,
+map:()=>`<button class="back" data-go="home">‹ Home</button><h2>Your quest map</h2><p>${nDone()} of 4 badges, ${who()}. Do them in any order!</p>
+ <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="${nDone()}"><i style="width:${nDone()*25}%"></i></div>
+ ${STN.map(s=>`<button class="card station" data-go="${s.id}">${badgeSvg(s,S.done[s.id])}<span class="txt"><h3>${s.t}</h3><small>${s.where}${S.done[s.id]?" · Done!":""}</small></span></button>`).join("")}
+ <div class="row">${nDone()===4?'<button class="btn" data-go="finish">Get my prize!</button>':""}<button class="btn ghost" data-go="howto">How to play</button><button class="btn ghost" data-act="reset">Start over</button></div>`,
+s1:()=>`<button class="back" data-go="map">‹ Map</button><h2>Local Lookout</h2>
+ <p>Visit a produce stand. Tap each food you find that was <b>grown in Hawaiʻi</b>. Find at least 3!</p>
+ <div class="say">Ask the seller: “Was this grown in Hawaiʻi?”</div>
+ <p><b>${S.found.length}</b> found${S.found.length>=3?" — great looking!":""}</p>
+ <div class="grid g3">${FOOD.map((f,i)=>`<button class="pick fruit" data-food="${i}" aria-pressed="${S.found.includes(i)}">${foodImg(f)}${f[0]}${f[1]?`<small>${f[1]}</small>`:""}</button>`).join("")}</div>
+ <div class="row"><button class="btn" data-finish="s1" ${S.found.length>=3?"":"disabled"}>I found 3!</button></div>`,
+s2:()=>`<button class="back" data-go="map">‹ Map</button><h2>Talk to a Grower</h2>
+ <p>Find a booth selling produce, meat or fish. Who did you meet?</p>
+ <div class="chips">${["Farmer","Rancher","Fisher","Someone who knows one"].map(w=>`<button class="chip" data-who="${w}" aria-pressed="${S.who===w}">${w}</button>`).join("")}</div>
+ <h3 style="margin-top:18px">Pick a question to ask</h3><p class="note">Tap one or more. Your grown-up can help you say it.</p>
+ ${QS.map((q,i)=>`<button class="chip" style="display:block;width:100%;text-align:left;margin:8px 0;border-radius:14px;padding:10px 14px" data-q="${i}" aria-pressed="${S.qs.includes(i)}">“${q}”</button>`).join("")}
+ <label class="check"><input type="checkbox" data-ok="ok2" ${S.ok2?"checked":""}> Grown-up: we asked, and listened to the answer.</label>
+ <div class="row"><button class="btn" data-finish="s2" ${S.who&&S.qs.length&&S.ok2?"":"disabled"}>We talked!</button></div>`,
+s3:()=>`<button class="back" data-go="map">‹ Map</button><h2>Sense Explorer</h2>
+ <p>Find a food booth. Ask about what they make:</p>
+ <div class="say">“Are any of your ingredients from Hawaiʻi?”</div>
+ <label class="check"><input type="checkbox" data-ok="local3" ${S.local3?"checked":""}> Yes! We found a food with local ingredients.</label>
+ <h3>How did you explore it?</h3><div class="chips">${SENSE.map(w=>`<button class="chip" data-sense="${w}" aria-pressed="${S.senses.includes(w)}">${w}</button>`).join("")}</div>
+ <h3 style="margin-top:18px">Say it out loud! It was…</h3><div class="chips">${WORDS.map(w=>`<button class="chip" data-word="${w}" aria-pressed="${S.words.includes(w)}">${w}</button>`).join("")}</div>
+ <div class="row"><button class="btn" data-finish="s3" ${S.local3&&S.senses.length&&S.words.length?"":"disabled"}>I explored it!</button></div>`,
+s4:()=>`<button class="back" data-go="map">‹ Map</button><h2>ʻOhana Choice</h2>
+ <p>Play “Would you rather?” with your grown-up or a new friend at the market. Everyone picks!</p>
+ ${WYR.map((p,i)=>`<div class="card"><div class="grid">${p.map((o,j)=>`<button class="pick" data-wyr="${i}-${j}" aria-pressed="${S.wyr[i]===j}">${o}</button>`).join("")}</div></div>`).join("")}
+ <h3>Pick one food to bring home and try</h3>
+ <div class="grid g3">${FOOD.map((f,i)=>`<button class="pick fruit" data-take="${i}" aria-pressed="${S.take===i}">${foodImg(f)}${f[0]}</button>`).join("")}</div>
+ <label class="check"><input type="checkbox" data-ok="ok4" ${S.ok4?"checked":""}> Grown-up: we'll bring this food home to try.</label>
+ <div class="row"><button class="btn" data-finish="s4" ${Object.keys(S.wyr).length>=2&&S.take!==null&&S.ok4?"":"disabled"}>Done!</button></div>`,
+badge:()=>{const s=STN.find(x=>x.id===S.last)||STN[0];return `<div style="text-align:center"><h2>You earned a badge!</h2><div class="pop" style="display:inline-block">${badgeSvg(s,true).replace('class="badge','style="width:160px;height:160px" class="badge')}</div><h3>${s.t}</h3><p>Mahalo, ${who()}! ${4-nDone()?`${4-nDone()} more to go.`:"That's all four!"}</p>${sash()}<div class="row" style="justify-content:center"><button class="btn" data-go="${nDone()===4?"finish":"map"}">${nDone()===4?"Get my prize!":"Back to map"}</button></div></div>`},
+finish:()=>{if(!S.code){S.code="MQ-"+Math.random().toString(36).slice(2,6).toUpperCase();save()}const f=S.take!==null?FOOD[S.take][0]:"a new food";return `<h2>Quest complete!</h2>
+ <div class="card prize"><img src="img/${S.av}.webp" alt="" style="width:120px;border-radius:14px"><h3>${who()} the ${AVL[S.av]}</h3>${sash()}<p>Show this screen at the market's <b>info booth</b> to get your prize.</p><div class="code">${S.code}</div><p class="note">Booth helper: check the four bright badges and this code.</p></div>
+ <div class="card"><h3>Talk about it on the way home</h3><ul><li>What did the grower tell you?</li><li>Which word did you pick to describe the food? Why?</li><li>When will we try the <b>${esc(f)}</b> together?</li>${S.take!==null?`<li style="list-style:none;margin-left:-1.2em" class="fruit">${foodImg(FOOD[S.take])}</li>`:""}</ul></div>
+ <div class="row"><button class="btn ghost" data-go="map">Quest map</button><button class="btn ghost" data-act="reset">Play again</button></div>`},
+adults:()=>`<button class="back" data-go="${S.av?"map":"home"}">‹ Back to game</button><h2>For grown-ups</h2>
+ <div class="card"><h3>How you can help</h3><ul><li>Read prompts aloud, or turn on “Read to me”.</li><li>Help your keiki pick a question and walk up to a vendor together.</li><li>Tick the grown-up boxes once a challenge really happens. They keep the game honest.</li><li>At the end, buy the food your child picked and try it at home.</li></ul></div>
+ <div class="card"><h3>Pilot markets on Hawaiʻi Island</h3><ul><li><b>Pukalani Stables Market</b>, Waimea</li><li><b>Hāmākua Harvest</b>, Honokaʻa</li><li><b>Keauhou Farmers Market</b>, Kona</li></ul><p class="note">Check each market's own page for days and hours.</p></div>
+ <div class="card"><h3>Reading voice</h3><p>Voices come from this phone or computer. Ones marked Natural, Enhanced or Premium sound most lifelike.</p>
+ <label for="vsel" class="note">Voice</label><select id="vsel" style="width:100%;font:700 16px Nunito;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;margin:4px 0 10px">${bestVoices().map(v=>`<option ${v.name===S.voice?"selected":""}>${esc(v.name)}</option>`).join("")||"<option>Default voice</option>"}</select>
+ <label for="vrate" class="note">Speed</label><input id="vrate" type="range" min="0.7" max="1.2" step="0.05" value="${S.rate||.95}" style="width:100%;accent-color:var(--papaya)">
+ <div class="row"><button class="btn ghost" data-act="testvoice">Test voice</button></div></div>
+ <div class="card"><h3>For vendors</h3><p>Families arrive at your stall ready to ask about what you grow. Each challenge takes under a minute of your time.</p></div>
+ <div class="card"><h3>Privacy</h3><p>Progress stays on this device. Nothing is sent anywhere.</p><button class="btn ghost" data-act="reset">Erase progress</button></div>`
+};
+
+function render(){app.innerHTML=V[S.screen]?V[S.screen]():V.home();document.getElementById("audioBtn").setAttribute("aria-pressed",S.audio);save();if(S.audio)speak()}
+let clip=null;
+function voices(){try{return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){return[]}}
+function vScore(v){const n=v.name;return (/natural|neural|premium|enhanced|online/i.test(n)?50:0)+(/google|samantha|ava|allison|aria|jenny|zoe|serena|karen/i.test(n)?20:0)+(/en-US/i.test(v.lang)?5:0)-(/compact|espeak/i.test(n)?40:0)}
+function bestVoices(){return voices().sort((a,b)=>vScore(b)-vScore(a))}
+function stopAll(){try{speechSynthesis.cancel()}catch(e){}if(clip){clip.pause();clip=null}}
+function tts(t){try{const u=new SpeechSynthesisUtterance(t);const v=bestVoices();u.voice=v.find(x=>x.name===S.voice)||v[0]||null;u.rate=S.rate||.95;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+function speak(){stopAll();const t=[...app.querySelectorAll("h2,h1,h3,p,.say,li")].map(e=>e.textContent).join(". ");
+ // A recorded file audio/<screen>.mp3 plays first if the team adds one; otherwise the device voice reads.
+ const a=new Audio("audio/"+S.screen+".mp3");clip=a;a.onerror=()=>{if(clip===a){clip=null;tts(t)}};a.play().catch(()=>{})}
+function go(s){S.screen=s;render();window.scrollTo(0,0);const h=app.querySelector("h1,h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function plus(ev,txt){const d=document.createElement("div");d.className="plus";d.textContent=txt;d.style.left=ev.clientX+"px";d.style.top=ev.clientY-20+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),800)}
+const tog=(a,v)=>{const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)};
+
+app.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+ if(d.go)return go(d.go);
+ if(d.act==="reset"&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to erase progress";return}
+ if(d.act==="reset"){const a=S.audio;S={screen:"home",av:null,name:"",done:{},found:[],who:null,qs:[],ok2:false,local3:false,senses:[],words:[],wyr:{},take:null,ok4:false,code:"",audio:a};return go("home")}
+ if(d.act==="testvoice"){stopAll();tts("Aloha! Let's find some ʻono local food at the market.");return}
+ if(d.av){S.av=d.av;S.name=document.getElementById("nm").value.trim();return render()}
+ if(d.food){const i=+d.food;const had=S.found.includes(i);tog(S.found,i);if(!had)plus(ev,"+1");return keep(render)}
+ if(d.who){S.who=d.who;return keep(render)}
+ if(d.q){tog(S.qs,+d.q);return keep(render)}
+ if(d.sense){tog(S.senses,d.sense);return keep(render)}
+ if(d.word){tog(S.words,d.word);return keep(render)}
+ if(d.wyr){const[i,j]=d.wyr.split("-").map(Number);S.wyr[i]=j;return keep(render)}
+ if(d.take){S.take=+d.take;return keep(render)}
+ if(d.finish){S.done[d.finish]=true;S.last=d.finish;return go("badge")}
+});
+app.addEventListener("change",ev=>{const c=ev.target;if(c.dataset.ok){S[c.dataset.ok]=c.checked;keep(render)}});
+app.addEventListener("input",ev=>{const t=ev.target;if(t.id==="nm"){S.name=t.value.trim();save()}if(t.id==="vrate"){S.rate=+t.value;save()}if(t.id==="vsel"){S.voice=t.value;save()}});
+try{speechSynthesis.onvoiceschanged=()=>{if(S.screen==="adults")keep(render)}}catch(e){}
+function keep(fn){const y=window.scrollY;const a=S.audio;S.audio=false;fn();S.audio=a;window.scrollTo(0,y)}
+document.getElementById("audioBtn").onclick=()=>{S.audio=!S.audio;if(!S.audio)stopAll();render()};
+document.getElementById("homeBtn").onclick=()=>go("home");
+document.getElementById("adultBtn").onclick=()=>go("adults");
+render();
+}
+</script>
+</body>
+</html>
