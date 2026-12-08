@@ -1,32 +1,32 @@
 # Market Quest
 
 A mobile-friendly web game for keiki (ages 6–10) and their ʻohana at Hawaiʻi farmers markets.
-Players pick a helper (farmer, rancher, fisher or hunter), complete four real-world challenges
-at market booths, earn four badges, and show the finish screen at the info booth for a prize.
+Players pick a friend (Frankie the Farmer, Riley the Rancher, River the Fisher or Hollis the Hunter),
+complete four real-world challenges at the market, earn four badges, and pick a food from the market as their prize.
 
 Team Hurricane Cats: Marielle Hampton, Kaelin Tancayo-Spielvogel, Jalen Choy. LTEC 643: EdTech in Informal Learning.
 
-## Play it
-Open `index.html` in a browser, or visit the GitHub Pages link for this repository.
+**Play it:** https://kae808.github.io/market-quest/
+
+## The four challenges
+1. **Local Lookout:** find at least 3 foods grown in Hawaiʻi at a produce stand.
+2. **Talk to a Grower:** ask a farmer, rancher or fisher one question.
+3. **Sense Explorer:** explore a food with local ingredients using your senses, and describe it in your own words.
+4. **Would You Rather Eat…?:** ask someone at the market. Answer at least 1 of 4.
+
+**Prize:** keiki choose one food from the market and ask their grown-up to buy it to taste.
 
 ## Files
 | Path | What it is |
 |---|---|
 | `index.html` | The whole game: screens, text, styles and logic |
-| `img/*.webp` | Avatar art (Frankie, Riley, River, Hollis) |
+| `img/title.webp` | Title art from the presentation's first slide |
+| `img/*-cheer.webp` | The four friends, from the title slide |
 | `img/food/*.svg` | Food illustrations. Replace a file with your own art of the same name to swap it. |
-| `audio/` | Optional recorded narration (see below) |
 
-## Recorded narration (optional)
-The "Read to me" button uses the device's voice. To use your team's own recorded voices
-(more natural, and correct Hawaiian pronunciation), add MP3 files to `audio/` with these names.
-Each one plays instead of the device voice on that screen:
-
-`home.mp3`, `avatar.mp3`, `howto.mp3`, `map.mp3`, `s1.mp3`, `s2.mp3`, `s3.mp3`, `s4.mp3`, `badge.mp3`, `finish.mp3`, `adults.mp3`
-
-## Peer feedback addressed
-- Name your character; question cards for talking to vendors (Audrey, Corrin)
-- Read-aloud audio support (Corrin)
-- Pilot market list and vendor note for grown-ups (Audrey, Leanna)
-- Stations aligned with the performance objectives; grown-up checkboxes confirm real conversations (Jennifer)
-- About 20–30 minutes to finish in one visit (Jennifer)
+## Version history
+- **V3:** title-slide art and colors; story intro; caregiver "before you start" note; larger text; audio removed;
+  more Local Lookout foods (ginger out); sweet potato naming; better kalo; 3 grower questions; clearer Sense Explorer steps;
+  Would You Rather Eat (1 required); prize is now picking a food from the market.
+- **V2:** food illustrations, aligned badges, voice settings.
+- **V1:** first playable prototype.
