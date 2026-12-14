@@ -33,10 +33,11 @@ All wording lives in `lang.js` so the team can review or adjust it.
 | `photos.js` | List of real food photos in `img/photo/` and their credits (drawings are used where there is no photo) |
 | `img/title.webp` | Title art from the presentation's first slide |
 | `img/*-cheer.webp` | The four friends, from the title slide |
+| `img/photo/*.webp` | Real photos (backgrounds removed) for avocado, cabbage, citrus, dragon fruit, guava, lilikoʻi, mango and tomato. Openly licensed from Wikimedia Commons; credits are on the Grown-ups page. |
 | `img/food/*.svg` | Food illustrations. Replace a file with your own art of the same name to swap it. |
 
 ## Version history
-- **V4:** choose a language on the first screen; seven languages with instant switching; vendor questions in English with translated meaning.
+- **V4:** choose a language on the first screen; seven languages with instant switching; vendor questions in English with translated meaning. Real photos for 8 foods; drawings for the rest until clear photos are found or taken by the team.
 - **V3:** title-slide art and colors; story intro; caregiver "before you start" note; larger text; audio removed;
   more Local Lookout foods (ginger out); sweet potato naming; better kalo; 3 grower questions; clearer Sense Explorer steps;
   Would You Rather Eat (1 required); prize is now picking a food from the market.

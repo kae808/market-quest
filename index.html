@@ -208,7 +208,7 @@ adults:()=>{const cr=Object.entries(PHOTOS);return `${backBtn(S.av?"map":"home",
  <div class="card"><h3>${t("marketsH")}</h3><ul><li><b>Pukalani Stables Market</b>, Waimea</li><li><b>Hāmākua Harvest</b>, Honokaʻa</li><li><b>Keauhou Farmers Market</b>, Kona</li></ul><p class="note">${t("marketsNote")}</p></div>
  <div class="card"><h3>${t("vendorsH")}</h3><p>${t("vendorsT")}</p></div>
  <div class="card"><h3>${t("privacyH")}</h3><p>${t("privacyT")}</p><button class="btn ghost" data-act="reset">${t("erase")}</button></div>
- ${cr.length?`<div class="card"><h3>${t("photosH")}</h3><p class="note">${t("photosT")}</p><ul class="credits">${cr.map(([id,c])=>`<li><b>${esc(FOODN[id].en[0])}</b>: “${esc(c.title)}” by ${esc(c.author)}, ${esc(c.license)}. <a href="${esc(c.source)}" target="_blank" rel="noopener">Source</a></li>`).join("")}</ul></div>`:""}`}
+ ${cr.length?`<div class="card"><h3>${t("photosH")}</h3><p class="note">${t("photosT")}</p><ul class="credits">${cr.map(([id,c])=>`<li><b>${esc(FOODN[id].en[0])}</b>: “${esc(c.title)}” by ${esc(c.author)}, ${esc(c.license)}${c.note?` (${esc(c.note)})`:""}. <a href="${esc(c.source)}" target="_blank" rel="noopener">Source</a></li>`).join("")}</ul></div>`:""}`}
 };
 
 function chrome(){document.documentElement.lang=L().html;document.title=t("title");
