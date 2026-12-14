@@ -16,15 +16,27 @@ Team Hurricane Cats: Marielle Hampton, Kaelin Tancayo-Spielvogel, Jalen Choy. LT
 
 **Prize:** keiki choose one food from the market and ask their grown-up to buy it to taste.
 
+## Languages
+Players choose a language on the first screen, and can switch at any time from the menu in the top bar
+(the game changes instantly and keeps their progress): **English, 日本語 (Japanese), 한국어 (Korean),
+简体中文 (Mandarin, Simplified), 繁體中文 (Cantonese / Hong Kong, Traditional), Français, Español.**
+
+Translations are written for kids and caregivers in each language, not word-for-word. Because vendors speak English,
+the questions kids ask vendors stay in English on a "show or read this" card, with the meaning in the player's language.
+All wording lives in `lang.js` so the team can review or adjust it.
+
 ## Files
 | Path | What it is |
 |---|---|
-| `index.html` | The whole game: screens, text, styles and logic |
+| `index.html` | The game: screens, styles and logic |
+| `lang.js` | Every word the player sees, in all seven languages, plus food names |
+| `photos.js` | List of real food photos in `img/photo/` and their credits (drawings are used where there is no photo) |
 | `img/title.webp` | Title art from the presentation's first slide |
 | `img/*-cheer.webp` | The four friends, from the title slide |
 | `img/food/*.svg` | Food illustrations. Replace a file with your own art of the same name to swap it. |
 
 ## Version history
+- **V4:** choose a language on the first screen; seven languages with instant switching; vendor questions in English with translated meaning.
 - **V3:** title-slide art and colors; story intro; caregiver "before you start" note; larger text; audio removed;
   more Local Lookout foods (ginger out); sweet potato naming; better kalo; 3 grower questions; clearer Sense Explorer steps;
   Would You Rather Eat (1 required); prize is now picking a food from the market.

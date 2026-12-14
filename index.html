@@ -75,39 +75,65 @@ input[type=text]{width:100%;font:700 20px Nunito;padding:12px 14px;border-radius
 ul{padding-left:1.2em}li{margin:.35em 0}
 .back{background:none;border:0;color:var(--leaf);font:800 18px Nunito;cursor:pointer;min-height:48px;padding:0}
 .who{display:flex;gap:14px;align-items:center}.who img{width:104px;border-radius:18px}
+:lang(ja) body,:lang(ja) .btn,:lang(ja) .chip,:lang(ja) .pick{font-family:Nunito,"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+:lang(zh-Hans) body,:lang(zh-Hans) .btn,:lang(zh-Hans) .chip,:lang(zh-Hans) .pick{font-family:Nunito,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+:lang(zh-Hant-HK) body,:lang(zh-Hant-HK) .btn,:lang(zh-Hant-HK) .chip,:lang(zh-Hant-HK) .pick{font-family:Nunito,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}
+:lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(zh-Hans) h1,:lang(zh-Hans) h2,:lang(zh-Hans) h3,:lang(zh-Hant-HK) h1,:lang(zh-Hant-HK) h2,:lang(zh-Hant-HK) h3{font-weight:800;font-family:Fredoka,"Hiragino Maru Gothic ProN","PingFang SC","PingFang HK","Noto Sans JP","Noto Sans SC","Noto Sans TC",sans-serif}
+.eng{background:#fff;border:3px solid var(--rust);border-radius:18px;padding:14px 16px;margin:12px 0}
+.eng .lbl{font-size:16px;font-weight:800;color:var(--rust);margin:0 0 4px}
+.eng .en{font:600 24px/1.25 Fredoka,Nunito,sans-serif;color:var(--ink);margin:0}
+.eng .mean{font-size:17px;color:var(--soft);margin:6px 0 0}
+.eng.q{cursor:pointer;width:100%;text-align:left;display:block;font:inherit;color:inherit;border-color:var(--line)}
+.eng.q[aria-pressed=true]{border-color:var(--leaf);background:#f1f9ec}
+.eng.q[aria-pressed=true] .en::after{content:" ✓";color:var(--leaf)}
+.langs{display:grid;gap:10px}
+.langs .pick{font-size:22px;padding:16px;text-align:left}
+.credits{font-size:14px;color:var(--soft);line-height:1.45}.credits li{margin:.2em 0}
+.pick.fruit img{object-fit:contain}
+.top{gap:6px}.ibtn.home{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;font-size:21px}
+.top .ibtn{padding:0 10px;font-size:15px}
+.lsel select{appearance:none;-webkit-appearance:none;min-height:46px;max-width:7.6em;padding:0 26px 0 10px;border-radius:23px;border:2px solid #fff8;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 10px center/12px no-repeat;color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer;text-overflow:ellipsis}
+.lsel select option{color:#222}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:lang(ja) p,:lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(ja) .pick,:lang(ja) li,:lang(ja) span{word-break:auto-phrase}
+:lang(ko) body,:lang(ko) p,:lang(ko) .pick,:lang(ko) li{word-break:keep-all}
+.multi{font-size:17px;color:var(--soft);line-height:1.6;margin:0 0 14px}
 </style>
 </head>
 <body>
-<div class="top"><button class="ibtn home" id="homeBtn" title="Go to the home screen">Market Quest</button><span style="flex:1"></span><button class="ibtn" id="adultBtn">Grown-ups</button></div>
+<div class="top"><button class="ibtn home" id="homeBtn">Market Quest</button><span style="flex:1"></span><label class="lsel"><span class="sr" id="langLbl">Language</span><select id="langSel" aria-labelledby="langLbl"></select></label><button class="ibtn" id="adultBtn">Grown-ups</button></div>
 <div class="hills" aria-hidden="true"></div>
 <main id="app" aria-live="polite"></main>
+<script src="lang.js"></script>
+<script src="photos.js"></script>
 <script>
 {
-const AV={farmer:"Frankie the Farmer",rancher:"Riley the Rancher",fisher:"River the Fisher",hunter:"Hollis the Hunter"};
-const AVL={farmer:"Farmer",rancher:"Rancher",fisher:"Fisher",hunter:"Hunter"};
+const LANGS=window.MQ_LANGS, FOODN=window.MQ_FOOD, PHOTOS=window.MQ_PHOTOS||{};
+const AVK=["farmer","rancher","fisher","hunter"];
 const av=k=>`img/${k}-cheer.webp`;
-// Foods found at Hawaiʻi farmers markets: [name, second line, picture file in img/food/]
-const FOOD=[["ʻUlu","breadfruit","ulu"],["Kalo","taro","kalo"],["Papaya","","papaya"],["Banana","maiʻa","banana"],["Lilikoʻi","passion fruit","lilikoi"],["Avocado","","avocado"],["Mango","","mango"],["Sweet potato","ʻuala","uala"],["Pineapple","","pineapple"],["Starfruit","","starfruit"],["Lychee","","lychee"],["Citrus","oranges & more","citrus"],["Tomato","","tomato"],["Cucumber","","cucumber"],["Green beans","","greenbeans"],["Eggplant","","eggplant"],["Cabbage","","cabbage"],["Pumpkin","","pumpkin"],["Lettuce","","lettuce"],["Dragon fruit","","dragonfruit"]];
-// To use your own art: replace img/food/<name>.svg with a file of the same name.
-const pic=id=>`<img src="img/food/${id}.svg" alt="" loading="lazy">`;
-const STN=[
- {id:"s1",t:"Local Lookout",where:"Produce stand",c:"#d64545",ic:"leaf"},
- {id:"s2",t:"Talk to a Grower",where:"Produce, meat or fish booth",c:"#d85312",ic:"talk"},
- {id:"s3",t:"Sense Explorer",where:"Food booth",c:"#4c9a3a",ic:"nose"},
- {id:"s4",t:"Would You Rather Eat?",where:"Ask a grown-up, vendor or new friend",c:"#7a5bb5",ic:"bowl"}];
+const FOOD=["ulu","kalo","papaya","banana","lilikoi","avocado","mango","uala","pineapple","starfruit","lychee","citrus","tomato","cucumber","greenbeans","eggplant","cabbage","pumpkin","lettuce","dragonfruit"];
+// A real photo (img/photo/<id>.webp, listed in photos.js) is used when there is one; otherwise the drawing.
+const pic=id=>`<img src="${PHOTOS[id]?`img/photo/${id}.webp`:`img/food/${id}.svg`}" alt="" loading="lazy">`;
+const STN=[{id:"s1",c:"#d64545",ic:"leaf"},{id:"s2",c:"#d85312",ic:"talk"},{id:"s3",c:"#4c9a3a",ic:"nose"},{id:"s4",c:"#7a5bb5",ic:"bowl"}];
 const QS=["What is your favorite thing to grow or harvest?","How do you like to eat it?","Where is your farm?"];
-const SENSE=["Look","Smell","Touch","Taste","Listen"];
-const WORDS=["Sweet","Sour","Juicy","Crunchy","Soft","Sticky","Bumpy","Smooth","Spicy","Salty","Fresh","ʻOno!"];
-const WYR=[[["Papaya","papaya"],["Banana (maiʻa)","banana"]],[["Mango","mango"],["Lychee","lychee"]],[["Lemon","lemon"],["Lime","lime"]],[["Lilikoʻi","lilikoi"],["Guava","guava"]]];
+const WYR=[["papaya","banana"],["mango","lychee"],["lemon","lime"],["lilikoi","guava"]];
 const KEY="mq-save-v3";
-const fresh=()=>({screen:"home",av:null,name:"",done:{},found:[],who:null,qs:[],ok2:false,local3:false,senses:[],words:[],wyr:{},prize:null});
-let S=fresh();
+const fresh=lang=>({screen:"home",lang:lang||S.lang,langChosen:!!lang,av:null,name:"",done:{},found:[],who:null,qs:[],ok2:false,local3:false,senses:[],words:[],wyr:{},prize:null});
+let S={lang:null};S=fresh(null);
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+if(!LANGS[S.lang]){const n=(navigator.language||"en").toLowerCase();S.lang=n.startsWith("ja")?"ja":/^zh-(tw|hk|mo|hant)/.test(n)?"zh-Hant":n.startsWith("zh")?"zh-Hans":"en"}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const app=document.getElementById("app");
-const who=()=>S.name?esc(S.name):"friend";
+const L=()=>LANGS[S.lang];
+const t=(k,v={})=>String(L()[k]).replace(/\{(\w)\}/g,(_,x)=>v[x]??"");
+const who=()=>S.name?esc(S.name):L().friendDefault;
+const fr=(k,i)=>L().friends[k][i];
+const fname=id=>FOODN[id][S.lang][0], fsub=id=>FOODN[id][S.lang][1];
 const nDone=()=>STN.filter(s=>S.done[s.id]).length;
+const nWyr=()=>Object.keys(S.wyr).length;
+// An English phrase for a vendor, labelled and explained in the player's language
+const eng=(label,en,mean)=>`<div class="eng"><p class="lbl">${label}</p><p class="en" lang="en">“${en}”</p>${mean?`<p class="mean">${mean}</p>`:""}</div>`;
 
 const SEAL=(()=>{let d="";for(let k=0;k<32;k++){const a=k*Math.PI/16-Math.PI/2,r=k%2?31.5:35;d+=(k?"L":"M")+(36+r*Math.cos(a)).toFixed(2)+" "+(36+r*Math.sin(a)).toFixed(2)}return d+"Z"})();
 function badgeSvg(s,on){
@@ -115,102 +141,108 @@ function badgeSvg(s,on){
   talk:'<rect x="21" y="25" width="30" height="19" rx="6" fill="#fff"/><path d="M29 43l-3 7 9-7z" fill="#fff"/><circle cx="29" cy="34.5" r="2.2" fill="'+c+'"/><circle cx="36" cy="34.5" r="2.2" fill="'+c+'"/><circle cx="43" cy="34.5" r="2.2" fill="'+c+'"/>',
   nose:'<circle cx="36" cy="36" r="13" fill="#fff"/><circle cx="31.5" cy="33.5" r="2.3" fill="'+c+'"/><circle cx="40.5" cy="33.5" r="2.3" fill="'+c+'"/><path d="M30.5 39.5q5.5 5 11 0" stroke="'+c+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
   bowl:'<path d="M20 36h32c0 9-7 14-16 14s-16-5-16-14z" fill="#fff"/><path d="M41 34 50 22" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="29" cy="31" r="3" fill="#fff"/><circle cx="35" cy="29" r="3" fill="#fff"/>'}[s.ic];
- return `<svg class="badge ${on?"":"off"}" viewBox="0 0 72 72" role="img" aria-label="${s.t} badge ${on?"earned":"not yet earned"}"><path d="${SEAL}" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="2.5 3.5"/>${ic}</svg>`}
+ return `<svg class="badge ${on?"":"off"}" viewBox="0 0 72 72" role="img" aria-label="${esc(L().stations[s.id][0])}: ${on?L().earned:L().notYet}"><path d="${SEAL}" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><circle cx="36" cy="36" r="26" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="2.5 3.5"/>${ic}</svg>`}
 const sash=()=>`<div class="sash">${STN.map(s=>badgeSvg(s,S.done[s.id])).join("")}</div>`;
-const nWyr=()=>Object.keys(S.wyr).length;
+const backBtn=(to,k)=>`<button class="back" data-go="${to}">${t(k)}</button>`;
 
 const V={
-home:()=>`<img class="title" src="img/title.webp" alt="Market Quest: Frankie, Riley, River and Hollis cheering on a sunny hillside">
- <p>A scavenger hunt for keiki and their ʻohana at the farmers market. Look, ask, taste, and earn four badges!</p>
- <button class="btn big" data-go="avatar">${S.av?"Keep playing":"Start here"}</button>
- <div class="card"><h3>Before you start</h3><p>Players will need to walk around the market finding things or asking people questions.</p><p><b>Let vendors or visitors know that you / your keiki is doing a scavenger hunt at the market before asking a question.</b></p><p class="note">Takes about 20–30 minutes. Play together with a grown-up.</p></div>
- ${S.av?'<div class="row"><button class="btn ghost" data-act="reset">Start over</button></div>':""}`,
-avatar:()=>`<button class="back" data-go="home">‹ Back</button>
- <p class="story">Welcome to Market Quest! Pick a friend to take you on a scavenger hunt at the farmers’ market. With a grown-up, practice being brave to explore, talk to new people and learn about local food!</p>
- <h2>Pick your friend</h2>
- <div class="grid">${Object.keys(AV).map(k=>`<button class="pick" data-av="${k}" aria-pressed="${S.av===k}"><img src="${av(k)}" alt="">${AV[k]}</button>`).join("")}</div>
- <div class="card"><label for="nm"><h3>What's your name?</h3></label><input type="text" id="nm" maxlength="16" placeholder="Type your name" value="${esc(S.name)}" autocomplete="off"></div>
- <button class="btn big" data-go="howto" ${S.av?"":"disabled"}>Next</button>`,
-howto:()=>`<button class="back" data-go="avatar">‹ Back</button>
- <div class="who"><img src="${av(S.av)}" alt=""><div><h2>Aloha, ${who()}!</h2><p>${AV[S.av].split(" ")[0]} is ready to explore with you.</p></div></div>
- <div class="card"><h3>How to play</h3><ul>
- <li>There are <b>4 challenges</b> at the market. Do them in any order.</li>
- <li>Do each challenge in real life, then tap in the game.</li>
- <li>Each one gives you a <b>badge</b>. Grey badges turn bright when you finish.</li>
- <li>Get all 4 badges, then <b>pick a food from the market</b> as your prize!</li></ul></div>${sash()}
- <button class="btn big" data-go="map">Let's go!</button>`,
-map:()=>`<button class="back" data-go="home">‹ Home</button><h2>Your quest map</h2><p>${nDone()} of 4 badges, ${who()}. Do them in any order!</p>
- <div class="bar" role="progressbar" aria-label="Badges earned" aria-valuemin="0" aria-valuemax="4" aria-valuenow="${nDone()}"><i style="width:${nDone()*25}%"></i></div>
- ${STN.map(s=>`<button class="card station" data-go="${s.id}">${badgeSvg(s,S.done[s.id])}<span class="txt"><h3>${s.t}</h3><small>${s.where}${S.done[s.id]?" · Done!":""}</small></span></button>`).join("")}
- ${nDone()===4?'<button class="btn big" data-go="finish">Get my prize!</button>':""}
- <div class="row"><button class="btn ghost" data-go="howto">How to play</button><button class="btn ghost" data-act="reset">Start over</button></div>`,
-s1:()=>`<button class="back" data-go="map">‹ Map</button><h2>Local Lookout</h2>
- <p>Visit a produce stand. Tap each food you find that was <b>grown in Hawaiʻi</b>. Find at least 3!</p>
- <div class="say">Ask the seller: “Was this grown in Hawaiʻi?”</div>
- <p><b>${S.found.length}</b> found${S.found.length>=3?" — great looking!":""}</p>
- <div class="grid g3">${FOOD.map((f,i)=>`<button class="pick fruit" data-food="${i}" aria-pressed="${S.found.includes(i)}">${pic(f[2])}${f[0]}${f[1]?`<small>${f[1]}</small>`:""}</button>`).join("")}</div>
- <div class="row"><button class="btn big" data-finish="s1" ${S.found.length>=3?"":"disabled"}>I found 3!</button></div>`,
-s2:()=>`<button class="back" data-go="map">‹ Map</button><h2>Talk to a Grower</h2>
- <p>Find a booth selling produce, meat or fish. Who did you meet?</p>
- <div class="chips">${["Farmer","Rancher","Fisher","Someone who knows one"].map(w=>`<button class="chip" data-who="${w}" aria-pressed="${S.who===w}">${w}</button>`).join("")}</div>
- <h3 style="margin-top:20px">Pick a question to ask</h3><p class="note">Your grown-up can help you say it.</p>
- ${QS.map((q,i)=>`<button class="chip q" data-q="${i}" aria-pressed="${S.qs.includes(i)}">“${q}”</button>`).join("")}
- <label class="check"><input type="checkbox" data-ok="ok2" ${S.ok2?"checked":""}> Grown-up: we asked, and listened to the answer.</label>
- <button class="btn big" data-finish="s2" ${S.who&&S.qs.length&&S.ok2?"":"disabled"}>We talked!</button>`,
-s3:()=>`<button class="back" data-go="map">‹ Map</button><h2>Sense Explorer</h2>
- <ol class="steps"><li><span>Find a food booth and ask: <b>“Are any of your ingredients from Hawaiʻi?”</b></span></li>
- <li><span>Explore one food with your senses. Look at it, smell it, touch it, or taste it.</span></li>
- <li><span>Tell your grown-up which senses you are using, and use your own words to say what it was like.</span></li></ol>
- <label class="check"><input type="checkbox" data-ok="local3" ${S.local3?"checked":""}> We found a food with local ingredients.</label>
- <h3>Which senses did you use?</h3><div class="chips">${SENSE.map(w=>`<button class="chip" data-sense="${w}" aria-pressed="${S.senses.includes(w)}">${w}</button>`).join("")}</div>
- <h3 style="margin-top:20px">What was it like?</h3><p class="note">Pick a word, or say your own word out loud.</p><div class="chips">${WORDS.map(w=>`<button class="chip" data-word="${w}" aria-pressed="${S.words.includes(w)}">${w}</button>`).join("")}</div>
- <div class="row"><button class="btn big" data-finish="s3" ${S.local3&&S.senses.length&&S.words.length?"":"disabled"}>I explored it!</button></div>`,
-s4:()=>`<button class="back" data-go="map">‹ Map</button><h2>Would You Rather Eat…?</h2>
- <p>Ask a grown-up, a vendor or a new friend: <b>“Would you rather eat…?”</b> Then share your pick!</p>
- <p class="note">Answer at least 1. You can do more if you like! (${nWyr()} answered)</p>
- ${WYR.map((p,i)=>`<div class="card vs">${p.map((o,j)=>`<button class="pick fruit" data-wyr="${i}-${j}" aria-pressed="${S.wyr[i]===j}">${pic(o[1])}${o[0]}</button>`).join("<b>or</b>")}</div>`).join("")}
- <button class="btn big" data-finish="s4" ${nWyr()>=1?"":"disabled"}>Done!</button>`,
-badge:()=>{const s=STN.find(x=>x.id===S.last)||STN[0];return `<div style="text-align:center"><h2>You earned a badge!</h2><div class="pop" style="display:inline-block">${badgeSvg(s,true).replace('class="badge','style="width:160px;height:160px" class="badge')}</div><h3>${s.t}</h3><p>Mahalo, ${who()}! ${4-nDone()?`${4-nDone()} more to go.`:"That's all four!"}</p>${sash()}<button class="btn big" data-go="${nDone()===4?"finish":"map"}">${nDone()===4?"Get my prize!":"Back to map"}</button></div>`},
-finish:()=>{const f=S.prize===null?null:S.prize==="other"?"special treat":FOOD[S.prize][0];return `<h2>Quest complete!</h2>
- <div class="card prize"><img src="${av(S.av)}" alt="" style="width:130px;border-radius:18px"><h3>${who()} and ${AV[S.av].split(" ")[0]}</h3>${sash()}
- <p>You were brave today! You explored, talked to new people, and learned about local food.</p></div>
- <div class="card"><h2>Your prize: pick a food!</h2><p>Choose one food from the market and <b>ask your grown-up to buy it</b> so you can taste it. Think about what you saw, smelled and heard about today!</p>
- <div class="grid g3">${FOOD.map((x,i)=>`<button class="pick fruit" data-prize="${i}" aria-pressed="${S.prize===i}">${pic(x[2])}${x[0]}</button>`).join("")}<button class="pick" data-prize="other" aria-pressed="${S.prize==="other"}" style="display:flex;align-items:center;justify-content:center">Something else from the market</button></div>
- <p class="note" style="margin-top:12px">Grown-ups: let your keiki choose one food from the market as their prize. It could be a fruit, a vegetable, or a local treat like a musubi.</p></div>
- ${f?`<div class="card"><h3>Talk about it together</h3><ul><li>Why did you pick the <b>${esc(f)}</b>?</li><li>What did the grower tell you?</li><li>Which word did you use to describe the food you explored?</li><li>What was the bravest thing you did today?</li></ul></div>`:""}
- <div class="row"><button class="btn ghost" data-go="map">Quest map</button><button class="btn ghost" data-act="reset">Play again</button></div>`},
-adults:()=>`<button class="back" data-go="${S.av?"map":"home"}">‹ Back to game</button><h2>For grown-ups</h2>
- <div class="card"><h3>Before you start</h3><p>Players will need to walk around the market finding things or asking people questions. <b>Let vendors or visitors know that you / your keiki is doing a scavenger hunt at the market before asking a question.</b></p></div>
- <div class="card"><h3>How you can help</h3><ul><li>Read the prompts aloud and help your keiki pick a question.</li><li>Walk up to vendors together.</li><li>Tick the grown-up boxes once a challenge really happens.</li><li>At the end, let your keiki choose one food from the market as their prize.</li></ul></div>
- <div class="card"><h3>Pilot markets on Hawaiʻi Island</h3><ul><li><b>Pukalani Stables Market</b>, Waimea</li><li><b>Hāmākua Harvest</b>, Honokaʻa</li><li><b>Keauhou Farmers Market</b>, Kona</li></ul><p class="note">Check each market's own page for days and hours.</p></div>
- <div class="card"><h3>For vendors</h3><p>Families arrive at your stall ready to ask about what you grow. Each challenge takes under a minute of your time.</p></div>
- <div class="card"><h3>Privacy</h3><p>Progress stays on this device. Nothing is sent anywhere.</p><button class="btn ghost" data-act="reset">Erase progress</button></div>`
+home:()=>`<img class="title" src="img/title.webp" alt="Market Quest">
+ <p>${t("homeIntro")}</p>
+ <button class="btn big" data-go="${S.av?"map":"avatar"}">${t(S.av?"keep":"start")}</button>
+ <div class="card"><h3>${t("beforeH")}</h3><p>${t("before1")}</p><p><b>${t("before2")}</b></p>${L().tellVendor?`<p class="en" lang="en" style="font:600 20px Fredoka,Nunito,sans-serif">“${L().tellVendor}”</p>`:""}<p class="note">${t("time")}</p></div>
+ ${S.av?`<div class="row"><button class="btn ghost" data-act="reset">${t("startOver")}</button></div>`:""}`,
+lang:()=>`${S.langChosen?backBtn(S.prev||"home","back"):`<img class="title" src="img/title.webp" alt="Market Quest">`}<h2>${S.langChosen?t("langH"):"Choose your language"}</h2>${S.langChosen?"":`<p class="multi">${["ja","ko","zh-Hans","zh-Hant","fr","es"].map(k=>`<span lang="${LANGS[k].html}">${LANGS[k].langH}</span>`).join(" · ")}</p>`}
+ <div class="langs">${Object.keys(LANGS).map(k=>`<button class="pick" lang="${LANGS[k].html}" data-lang="${k}" aria-pressed="${S.lang===k}">${LANGS[k].langName}</button>`).join("")}</div>
+ <p class="note" style="margin-top:14px">${t("langNote")}</p>`,
+avatar:()=>`${backBtn("home","back")}
+ <p class="story">${t("story")}</p>
+ <h2>${t("pickFriend")}</h2>
+ <div class="grid">${AVK.map(k=>`<button class="pick" data-av="${k}" aria-pressed="${S.av===k}"><img src="${av(k)}" alt="">${fr(k,0)}</button>`).join("")}</div>
+ <div class="card"><label for="nm"><h3>${t("nameQ")}</h3></label><input type="text" id="nm" maxlength="16" placeholder="${esc(t("namePh"))}" value="${esc(S.name)}" autocomplete="off"></div>
+ <button class="btn big" data-go="howto" ${S.av?"":"disabled"}>${t("next")}</button>`,
+howto:()=>`${backBtn("avatar","back")}
+ <div class="who"><img src="${av(S.av)}" alt=""><div><h2>${t("aloha",{n:who()})}</h2><p>${t("ready",{f:fr(S.av,1)})}</p></div></div>
+ <div class="card"><h3>${t("howH")}</h3><ul>${L().how.map(x=>`<li>${x}</li>`).join("")}</ul></div>${sash()}
+ <button class="btn big" data-go="map">${t("letsGo")}</button>`,
+map:()=>`${backBtn("home","home")}<h2>${t("mapH")}</h2><p>${t("progress",{d:nDone(),n:who()})}</p>
+ <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="${nDone()}"><i style="width:${nDone()*25}%"></i></div>
+ ${STN.map(s=>`<button class="card station" data-go="${s.id}">${badgeSvg(s,S.done[s.id])}<span class="txt"><h3>${L().stations[s.id][0]}</h3><small>${L().stations[s.id][1]}${S.done[s.id]?" · "+t("doneTag"):""}</small></span></button>`).join("")}
+ ${nDone()===4?`<button class="btn big" data-go="finish">${t("getPrize")}</button>`:""}
+ <div class="row"><button class="btn ghost" data-go="howto">${t("howToPlay")}</button><button class="btn ghost" data-act="reset">${t("startOver")}</button></div>`,
+s1:()=>`${backBtn("map","map")}<h2>${L().stations.s1[0]}</h2>
+ <p>${t("s1Intro")}</p>
+ ${eng(t("sayLabel"),"Was this grown in Hawaiʻi?",t("s1Mean"))}${L().vendorTip?`<p class="note">${t("vendorTip")}</p>`:""}
+ <p>${t("found",{x:S.found.length})}${S.found.length>=3?t("great"):""}</p>
+ <div class="grid g3">${FOOD.map(id=>`<button class="pick fruit" data-food="${id}" aria-pressed="${S.found.includes(id)}">${pic(id)}${fname(id)}${fsub(id)?`<small>${fsub(id)}</small>`:""}</button>`).join("")}</div>
+ <div class="row"><button class="btn big" data-finish="s1" ${S.found.length>=3?"":"disabled"}>${t("s1Btn")}</button></div>`,
+s2:()=>`${backBtn("map","map")}<h2>${L().stations.s2[0]}</h2>
+ <p>${t("s2Intro")}</p>
+ <div class="chips">${L().who.map((w,i)=>`<button class="chip" data-who="${i}" aria-pressed="${S.who===i}">${w}</button>`).join("")}</div>
+ <h3 style="margin-top:20px">${t("pickQ")}</h3><p class="note">${t("pickQNote")}</p>
+ ${QS.map((q,i)=>`<button class="eng q" data-q="${i}" aria-pressed="${S.qs.includes(i)}"><p class="en" lang="en">“${q}”</p>${L().qMean[i]?`<p class="mean">${L().qMean[i]}</p>`:""}</button>`).join("")}
+ <label class="check"><input type="checkbox" data-ok="ok2" ${S.ok2?"checked":""}> ${t("check2")}</label>
+ <button class="btn big" data-finish="s2" ${S.who!==null&&S.qs.length&&S.ok2?"":"disabled"}>${t("s2Btn")}</button>`,
+s3:()=>`${backBtn("map","map")}<h2>${L().stations.s3[0]}</h2>
+ <ol class="steps"><li><span>${t("s3Step1")}${eng("","Are any of your ingredients from Hawaiʻi?",t("s3Mean")).replace('<p class="lbl"></p>',"")}</span></li>
+ <li><span>${t("s3Step2")}</span></li><li><span>${t("s3Step3")}</span></li></ol>
+ <label class="check"><input type="checkbox" data-ok="local3" ${S.local3?"checked":""}> ${t("check3")}</label>
+ <h3>${t("sensesH")}</h3><div class="chips">${L().senses.map((w,i)=>`<button class="chip" data-sense="${i}" aria-pressed="${S.senses.includes(i)}">${w}</button>`).join("")}</div>
+ <h3 style="margin-top:20px">${t("likeH")}</h3><p class="note">${t("likeNote")}</p><div class="chips">${L().words.map((w,i)=>`<button class="chip" data-word="${i}" aria-pressed="${S.words.includes(i)}">${w}</button>`).join("")}</div>
+ <div class="row"><button class="btn big" data-finish="s3" ${S.local3&&S.senses.length&&S.words.length?"":"disabled"}>${t("s3Btn")}</button></div>`,
+s4:()=>`${backBtn("map","map")}<h2>${L().stations.s4[0]}</h2>
+ <p>${t("s4Intro")}</p>${L().s4Say?eng(t("s4Mean"),L().s4Say,""):""}
+ <p class="note">${t("s4Note",{x:nWyr()})}</p>
+ ${WYR.map((p,i)=>`<div class="card vs">${p.map((id,j)=>`<button class="pick fruit" data-wyr="${i}-${j}" aria-pressed="${S.wyr[i]===j}">${pic(id)}${fname(id)}</button>`).join(`<b>${t("or")}</b>`)}</div>`).join("")}
+ <button class="btn big" data-finish="s4" ${nWyr()>=1?"":"disabled"}>${t("s4Btn")}</button>`,
+badge:()=>{const s=STN.find(x=>x.id===S.last)||STN[0];const left=4-nDone();return `<div style="text-align:center"><h2>${t("badgeH")}</h2><div class="pop" style="display:inline-block">${badgeSvg(s,true).replace('class="badge','style="width:160px;height:160px" class="badge')}</div><h3>${L().stations[s.id][0]}</h3><p>${t("mahalo",{n:who()})} ${left?t("more",{k:left}):t("allFour")}</p>${sash()}<button class="btn big" data-go="${left?"map":"finish"}">${left?t("backMap"):t("getPrize")}</button></div>`},
+finish:()=>{const f=S.prize===null?null:S.prize==="other"?t("otherShort"):fname(S.prize);return `<h2>${t("finishH")}</h2>
+ <div class="card prize"><img src="${av(S.av)}" alt="" style="width:130px;border-radius:18px"><h3>${t("pair",{n:who(),f:fr(S.av,1)})}</h3>${sash()}<p>${t("brave")}</p></div>
+ <div class="card"><h2>${t("prizeH")}</h2><p>${t("prizeT")}</p>
+ <div class="grid g3">${FOOD.map(id=>`<button class="pick fruit" data-prize="${id}" aria-pressed="${S.prize===id}">${pic(id)}${fname(id)}</button>`).join("")}<button class="pick" data-prize="other" aria-pressed="${S.prize==="other"}" style="display:flex;align-items:center;justify-content:center">${t("other")}</button></div>
+ <p class="note" style="margin-top:12px">${t("adultNote")}</p></div>
+ ${f?`<div class="card"><h3>${t("talkH")}</h3><ul>${L().talk.map(x=>`<li>${x.replace("{f}",esc(f))}</li>`).join("")}</ul></div>`:""}
+ <div class="row"><button class="btn ghost" data-go="map">${t("questMap")}</button><button class="btn ghost" data-act="reset">${t("playAgain")}</button></div>`},
+adults:()=>{const cr=Object.entries(PHOTOS);return `${backBtn(S.av?"map":"home","backGame")}<h2>${t("adultsH")}</h2>
+ <div class="card"><h3>${t("beforeH")}</h3><p>${t("before1")}</p><p><b>${t("before2")}</b></p>${L().tellVendor?`<p lang="en" style="font:600 20px Fredoka,Nunito,sans-serif">“${L().tellVendor}”</p>`:""}</div>
+ <div class="card"><h3>${t("helpH")}</h3><ul>${L().help.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div class="card"><h3>${t("marketsH")}</h3><ul><li><b>Pukalani Stables Market</b>, Waimea</li><li><b>Hāmākua Harvest</b>, Honokaʻa</li><li><b>Keauhou Farmers Market</b>, Kona</li></ul><p class="note">${t("marketsNote")}</p></div>
+ <div class="card"><h3>${t("vendorsH")}</h3><p>${t("vendorsT")}</p></div>
+ <div class="card"><h3>${t("privacyH")}</h3><p>${t("privacyT")}</p><button class="btn ghost" data-act="reset">${t("erase")}</button></div>
+ ${cr.length?`<div class="card"><h3>${t("photosH")}</h3><p class="note">${t("photosT")}</p><ul class="credits">${cr.map(([id,c])=>`<li><b>${esc(FOODN[id].en[0])}</b>: “${esc(c.title)}” by ${esc(c.author)}, ${esc(c.license)}. <a href="${esc(c.source)}" target="_blank" rel="noopener">Source</a></li>`).join("")}</ul></div>`:""}`}
 };
 
-function render(){app.innerHTML=(V[S.screen]&&(S.av||["home","avatar","adults"].includes(S.screen))?V[S.screen]:V.home)();save()}
-function go(s){S.screen=s;render();window.scrollTo(0,0);const h=app.querySelector("h1,h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function chrome(){document.documentElement.lang=L().html;document.title=t("title");
+ const sel=document.getElementById("langSel");if(!sel.options.length)sel.innerHTML=Object.keys(LANGS).map(k=>`<option value="${k}" lang="${LANGS[k].html}">${LANGS[k].langName}</option>`).join("");sel.value=S.lang;document.getElementById("langLbl").textContent=t("langBtn");
+ document.getElementById("homeBtn").textContent=t("title");document.getElementById("adultBtn").textContent=t("adultsBtn")}
+function render(){chrome();app.innerHTML=(V[S.screen]&&(S.av||["home","avatar","adults","lang"].includes(S.screen))?V[S.screen]:V.home)();save()}
+function go(s){if(s==="lang"&&S.screen!=="lang")S.prev=S.screen;S.screen=s;render();window.scrollTo(0,0);const h=app.querySelector("h1,h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 function keep(){const y=window.scrollY;render();window.scrollTo(0,y)}
 function plus(ev,txt){const d=document.createElement("div");d.className="plus";d.textContent=txt;d.style.left=ev.clientX+"px";d.style.top=ev.clientY-20+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),800)}
 const tog=(a,v)=>{const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)};
 
 app.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
  if(d.go)return go(d.go);
- if(d.act==="reset"&&!d.sure){d.sure=1;b.textContent="Tap again to erase progress";return}
- if(d.act==="reset"){S=fresh();return go("home")}
+ if(d.lang){S.lang=d.lang;const first=!S.langChosen;S.langChosen=true;return go(first?"home":(S.prev||"home"))}
+ if(d.act==="reset"&&!d.sure){d.sure=1;b.textContent=t("eraseConfirm");return}
+ if(d.act==="reset"){S=fresh(S.lang);return go("home")}
  if(d.av){S.av=d.av;S.name=document.getElementById("nm").value.trim();return keep()}
- if(d.food){const i=+d.food;if(!S.found.includes(i))plus(ev,"+1");tog(S.found,i);return keep()}
- if(d.who){S.who=d.who;return keep()}
+ if(d.food){if(!S.found.includes(d.food))plus(ev,"+1");tog(S.found,d.food);return keep()}
+ if(d.who){S.who=+d.who;return keep()}
  if(d.q){tog(S.qs,+d.q);return keep()}
- if(d.sense){tog(S.senses,d.sense);return keep()}
- if(d.word){tog(S.words,d.word);return keep()}
+ if(d.sense){tog(S.senses,+d.sense);return keep()}
+ if(d.word){tog(S.words,+d.word);return keep()}
  if(d.wyr){const[i,j]=d.wyr.split("-").map(Number);if(S.wyr[i]===j)delete S.wyr[i];else S.wyr[i]=j;return keep()}
- if(d.prize){S.prize=d.prize==="other"?"other":+d.prize;return keep()}
+ if(d.prize){S.prize=d.prize;return keep()}
  if(d.finish){S.done[d.finish]=true;S.last=d.finish;return go("badge")}
 });
 app.addEventListener("change",ev=>{const c=ev.target;if(c.dataset.ok){S[c.dataset.ok]=c.checked;keep()}});
 app.addEventListener("input",ev=>{if(ev.target.id==="nm"){S.name=ev.target.value.trim();save()}});
 document.getElementById("homeBtn").onclick=()=>go("home");
+document.getElementById("langSel").onchange=e=>{S.lang=e.target.value;S.langChosen=true;if(S.screen==="lang")S.screen=S.prev||"home";keep()};
 document.getElementById("adultBtn").onclick=()=>go("adults");
+// Older saves stored foods and answers as numbers or English words; clear those so nothing breaks
+if(S.found.some(x=>typeof x!=="string")||typeof S.who==="string"||S.senses.some(x=>typeof x!=="number")||(S.prize!==null&&S.prize!=="other"&&!FOODN[S.prize])){S=fresh(S.lang)}
+if(!S.langChosen)S.screen="lang";
 render();
 }
 </script>
