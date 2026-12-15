@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Market Quest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, brave, simple words a 6-year-old (with a grown-up) can follow.
    IDEA: the team's title slide: a sunny mint sky over rolling green hills, helpers cheering.
@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--rust);outline-o
 .pick img{width:100%;border-radius:14px;display:block;margin-bottom:4px}
 .pick[aria-pressed=true]{border-color:var(--rust);background:#fff1e6}
 .pick[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:8px;width:32px;height:32px;border-radius:50%;background:var(--rust);color:#fff;font-size:19px;line-height:32px}
-.pick small{display:block;font-weight:700;color:var(--soft);font-size:16px}
+.pick small{display:block;font-weight:400;color:var(--soft);font-size:16px}
 .fruit img{width:min(110px,88%);aspect-ratio:1;margin:2px auto 4px;border-radius:0}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
 .vs b{font:600 20px Fredoka;color:var(--soft)}
@@ -111,7 +111,7 @@ ul{padding-left:1.2em}li{margin:.35em 0}
 const LANGS=window.MQ_LANGS, FOODN=window.MQ_FOOD, PHOTOS=window.MQ_PHOTOS||{};
 const AVK=["farmer","rancher","fisher","hunter"];
 const av=k=>`img/${k}-cheer.webp`;
-const FOOD=["lilikoi","avocado","mango","banana","lychee","citrus","guava","dragonfruit","tomato","eggplant","cabbage","pumpkin"];
+const FOOD=["ulu","kalo","uala","banana","papaya","lilikoi","avocado","mango","pineapple","starfruit","lychee","citrus","guava","dragonfruit","tomato","cucumber","greenbeans","eggplant","cabbage","pumpkin","lettuce"];
 // A real photo (img/photo/<id>.webp, listed in photos.js) is used when there is one; otherwise the drawing.
 const pic=id=>`<img src="img/photo/${id}.webp" alt="" loading="lazy">`;
 const STN=[{id:"s1",c:"#d64545",ic:"leaf"},{id:"s2",c:"#d85312",ic:"talk"},{id:"s3",c:"#4c9a3a",ic:"nose"},{id:"s4",c:"#7a5bb5",ic:"bowl"}];
@@ -208,7 +208,7 @@ adults:()=>{const cr=Object.entries(PHOTOS);return `${backBtn(S.av?"map":"home",
  <div class="card"><h3>${t("marketsH")}</h3><ul><li><b>Pukalani Stables Market</b>, Waimea</li><li><b>Hāmākua Harvest</b>, Honokaʻa</li><li><b>Keauhou Farmers Market</b>, Kona</li></ul><p class="note">${t("marketsNote")}</p></div>
  <div class="card"><h3>${t("vendorsH")}</h3><p>${t("vendorsT")}</p></div>
  <div class="card"><h3>${t("privacyH")}</h3><p>${t("privacyT")}</p><button class="btn ghost" data-act="reset">${t("erase")}</button></div>
- ${cr.length?`<div class="card"><h3>${t("photosH")}</h3><p class="note">${t("photosT")}</p><ul class="credits">${cr.map(([id,c])=>`<li><b>${esc(FOODN[id].en[0])}</b>: “${esc(c.title)}” by ${esc(c.author)}, ${esc(c.license)}${c.note?` (${esc(c.note)})`:""}. <a href="${esc(c.source)}" target="_blank" rel="noopener">Source</a></li>`).join("")}</ul></div>`:""}`}
+ ${cr.length?`<div class="card"><h3>${t("photosH")}</h3><p class="note">${t("photosT")}</p><ul class="credits">${cr.map(([id,c])=>`<li><b>${esc(FOODN[id].en[0])}</b>: ${c.title?`“${esc(c.title)}” by `:""}${esc(c.author)}${c.license?`, ${esc(c.license)}`:""}${c.note?` (${esc(c.note)})`:""}.${c.source?` <a href="${esc(c.source)}" target="_blank" rel="noopener">Source</a>`:""}</li>`).join("")}</ul></div>`:""}`}
 };
 
 function chrome(){document.documentElement.lang=L().html;document.title=t("title");

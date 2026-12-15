@@ -57,7 +57,7 @@ en: {
  vendorsH: "For vendors", vendorsT: "Families arrive at your stall ready to ask about what you grow. Each challenge takes under a minute of your time.",
  privacyH: "Privacy", privacyT: "Progress stays on this device. Nothing is sent anywhere.", erase: "Erase progress",
  langH: "Choose a language", langNote: "Questions for vendors stay in English, with the meaning shown in your language.",
- photosH: "Photo credits", photosT: "Food photos come from Wikimedia Commons and rawpixel and are used under their open licenses.",
+ photosH: "Photo credits", photosT: "Food photos come from Wikimedia Commons, rawpixel and our project team. Open-license photos are used under their licenses.",
  earned: "earned", notYet: "not yet earned"
 },
 ja: {
@@ -116,7 +116,7 @@ ja: {
  vendorsH: "出店者の方へ", vendorsT: "お子さんが、育てたものについて質問しにお店をたずねます。1つのチャレンジにかかるお時間は1分以内です。",
  privacyH: "プライバシー", privacyT: "進みぐあいはこの端末の中だけに保存され、どこにも送信されません。", erase: "進みぐあいを消す",
  langH: "ことばをえらぶ", langNote: "お店の人への質問は英語のまま表示し、意味を日本語で説明します。",
- photosH: "写真のクレジット", photosT: "食べものの写真はウィキメディア・コモンズとrawpixelのもので、各オープンライセンスにしたがって使用しています。",
+ photosH: "写真のクレジット", photosT: "食べものの写真はウィキメディア・コモンズ、rawpixel、そして私たちのチームが用意したものです。オープンライセンスの写真は、各ライセンスにしたがって使用しています。",
  earned: "ゲット", notYet: "まだ"
 },
 ko: {
@@ -175,7 +175,7 @@ ko: {
  vendorsH: "상인분들께", vendorsT: "아이들이 직접 기른 것에 대해 물어보러 가게를 찾아갑니다. 도전 하나에 1분도 걸리지 않아요.",
  privacyH: "개인정보", privacyT: "진행 상황은 이 기기에만 저장되며 어디에도 전송되지 않습니다.", erase: "진행 상황 지우기",
  langH: "언어를 골라 봐", langNote: "상인에게 하는 질문은 영어 그대로 보여 주고, 뜻을 한국어로 알려 줘요.",
- photosH: "사진 출처", photosT: "음식 사진은 위키미디어 공용과 rawpixel에서 가져왔으며 각 공개 라이선스에 따라 사용합니다.",
+ photosH: "사진 출처", photosT: "음식 사진은 위키미디어 공용, rawpixel, 그리고 저희 팀이 준비한 것입니다. 공개 라이선스 사진은 각 라이선스에 따라 사용합니다.",
  earned: "획득", notYet: "아직"
 },
 "zh-Hans": {
@@ -234,7 +234,7 @@ ko: {
  vendorsH: "致摊主", vendorsT: "孩子们会带着问题来到您的摊位，了解您种的东西。每个挑战只占用您不到一分钟。",
  privacyH: "隐私", privacyT: "游戏进度只保存在这台设备上，不会发送到任何地方。", erase: "清除进度",
  langH: "选择语言", langNote: "向摊主提的问题保留英语原文，并用中文说明意思。",
- photosH: "照片来源", photosT: "食物照片来自维基共享资源（Wikimedia Commons）和 rawpixel，按各自的开放许可使用。",
+ photosH: "照片来源", photosT: "食物照片来自维基共享资源（Wikimedia Commons）、rawpixel 和我们的项目团队。开放许可的照片按各自的许可使用。",
  earned: "已获得", notYet: "未获得"
 },
 "zh-Hant": {
@@ -293,7 +293,7 @@ ko: {
  vendorsH: "致檔主", vendorsT: "小朋友會帶着問題來到您的檔口，了解您出產的食物。每個挑戰只佔用您不到一分鐘。",
  privacyH: "私隱", privacyT: "遊戲進度只會儲存在這部裝置上，不會傳送到任何地方。", erase: "清除進度",
  langH: "選擇語言", langNote: "向檔主提的問題保留英文原文，並用中文說明意思。",
- photosH: "相片來源", photosT: "食物相片來自維基共享資源（Wikimedia Commons）和 rawpixel，按各自的開放授權使用。",
+ photosH: "相片來源", photosT: "食物相片來自維基共享資源（Wikimedia Commons）、rawpixel 同我哋嘅項目團隊。開放授權嘅相片按各自嘅授權使用。",
  earned: "已獲得", notYet: "未獲得"
 },
 fr: {
@@ -352,7 +352,7 @@ fr: {
  vendorsH: "Pour les marchands", vendorsT: "Des familles viennent à votre stand pour poser des questions sur vos produits. Chaque défi vous prend moins d’une minute.",
  privacyH: "Confidentialité", privacyT: "La progression reste sur cet appareil. Rien n’est envoyé ailleurs.", erase: "Effacer la progression",
  langH: "Choisis ta langue", langNote: "Les questions pour les marchands restent en anglais, avec leur sens expliqué dans ta langue.",
- photosH: "Crédits photos", photosT: "Les photos d’aliments proviennent de Wikimedia Commons et de rawpixel, et sont utilisées selon leurs licences libres.",
+ photosH: "Crédits photos", photosT: "Les photos d’aliments proviennent de Wikimedia Commons, de rawpixel et de notre équipe. Les photos sous licence libre sont utilisées selon leur licence.",
  earned: "gagné", notYet: "pas encore"
 },
 es: {
@@ -411,21 +411,21 @@ es: {
  vendorsH: "Para vendedores", vendorsT: "Las familias llegan a su puesto con ganas de preguntar sobre lo que cultiva. Cada reto le toma menos de un minuto.",
  privacyH: "Privacidad", privacyT: "El progreso se guarda solo en este dispositivo. No se envía a ningún lado.", erase: "Borrar progreso",
  langH: "Elige tu idioma", langNote: "Las preguntas para los vendedores se quedan en inglés, con su significado en tu idioma.",
- photosH: "Créditos de las fotos", photosT: "Las fotos de alimentos provienen de Wikimedia Commons y rawpixel, y se usan según sus licencias abiertas.",
+ photosH: "Créditos de las fotos", photosT: "Las fotos de alimentos provienen de Wikimedia Commons, rawpixel y nuestro equipo. Las fotos con licencia abierta se usan según su licencia.",
  earned: "ganada", notYet: "todavía no"
 }
 };
 
 // Food names: [name, second line] per language. Picture: img/food/<id>.
 window.MQ_FOOD = {
- ulu:        {en:["ʻUlu","breadfruit"], ja:["ウル","パンノキの実"], "zh-Hans":["面包果","ʻulu"], "zh-Hant":["麵包果","ʻulu"], ko:["빵나무 열매", "ʻulu"], fr:["ʻUlu", "fruit à pain"], es:["ʻUlu", "fruto del pan"]},
- kalo:       {en:["Kalo","taro"], ja:["タロイモ","カロ"], "zh-Hans":["芋头","kalo"], "zh-Hant":["芋頭","kalo"], ko:["토란", "kalo"], fr:["Kalo", "taro"], es:["Kalo", "taro"]},
+ ulu:        {en:["ʻUlu","breadfruit"], ja:["ウル","パンノキの実"], "zh-Hans":["ʻUlu","面包果"], "zh-Hant":["ʻUlu","麵包果"], ko:["울루", "빵나무 열매"], fr:["ʻUlu", "fruit à pain"], es:["ʻUlu", "fruto del pan"]},
+ kalo:       {en:["Kalo","taro"], ja:["カロ","タロイモ"], "zh-Hans":["Kalo","芋头"], "zh-Hant":["Kalo","芋頭"], ko:["칼로", "토란"], fr:["Kalo", "taro"], es:["Kalo", "taro"]},
  papaya:     {en:["Papaya",""], ja:["パパイヤ",""], "zh-Hans":["木瓜",""], "zh-Hant":["木瓜",""], ko:["파파야", ""], fr:["Papaye", ""], es:["Papaya", ""]},
- banana:     {en:["Banana","maiʻa"], ja:["バナナ","マイア"], "zh-Hans":["香蕉","maiʻa"], "zh-Hant":["香蕉","maiʻa"], ko:["바나나", "maiʻa"], fr:["Banane", "maiʻa"], es:["Plátano", "banana · maiʻa"]},
- lilikoi:    {en:["Lilikoʻi","passion fruit"], ja:["パッションフルーツ","リリコイ"], "zh-Hans":["百香果","lilikoʻi"], "zh-Hant":["熱情果","lilikoʻi"], ko:["패션프루트", "lilikoʻi"], fr:["Lilikoʻi", "fruit de la passion"], es:["Lilikoʻi", "maracuyá"]},
+ banana:     {en:["Maiʻa","banana"], ja:["マイア","バナナ"], "zh-Hans":["Maiʻa","香蕉"], "zh-Hant":["Maiʻa","香蕉"], ko:["마이아", "바나나"], fr:["Maiʻa", "banane"], es:["Maiʻa", "plátano · banana"]},
+ lilikoi:    {en:["Lilikoʻi","passion fruit"], ja:["リリコイ","パッションフルーツ"], "zh-Hans":["Lilikoʻi","百香果"], "zh-Hant":["Lilikoʻi","熱情果"], ko:["릴리코이", "패션프루트"], fr:["Lilikoʻi", "fruit de la passion"], es:["Lilikoʻi", "maracuyá"]},
  avocado:    {en:["Avocado",""], ja:["アボカド",""], "zh-Hans":["牛油果",""], "zh-Hant":["牛油果",""], ko:["아보카도", ""], fr:["Avocat", ""], es:["Aguacate", ""]},
  mango:      {en:["Mango",""], ja:["マンゴー",""], "zh-Hans":["芒果",""], "zh-Hant":["芒果",""], ko:["망고", ""], fr:["Mangue", ""], es:["Mango", ""]},
- uala:       {en:["Sweet potato","ʻuala"], ja:["さつまいも","ウアラ"], "zh-Hans":["红薯","ʻuala"], "zh-Hant":["番薯","ʻuala"], ko:["고구마", "ʻuala"], fr:["Patate douce", "ʻuala"], es:["Camote", "batata · ʻuala"]},
+ uala:       {en:["ʻUala","sweet potato"], ja:["ウアラ","さつまいも"], "zh-Hans":["ʻUala","红薯"], "zh-Hant":["ʻUala","番薯"], ko:["우알라", "고구마"], fr:["ʻUala", "patate douce"], es:["ʻUala", "camote · batata"]},
  pineapple:  {en:["Pineapple",""], ja:["パイナップル",""], "zh-Hans":["菠萝",""], "zh-Hant":["菠蘿",""], ko:["파인애플", ""], fr:["Ananas", ""], es:["Piña", ""]},
  starfruit:  {en:["Starfruit",""], ja:["スターフルーツ",""], "zh-Hans":["杨桃",""], "zh-Hant":["楊桃",""], ko:["스타프루트", ""], fr:["Carambole", ""], es:["Carambola", ""]},
  lychee:     {en:["Lychee",""], ja:["ライチ",""], "zh-Hans":["荔枝",""], "zh-Hant":["荔枝",""], ko:["리치", ""], fr:["Litchi", ""], es:["Lichi", ""]},

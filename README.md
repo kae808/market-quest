@@ -33,7 +33,7 @@ All wording lives in `lang.js` so the team can review or adjust it.
 | `photos.js` | List of the real food photos in `img/photo/` and their credits |
 | `img/title.webp` | Title art from the presentation's first slide |
 | `img/*-cheer.webp` | The four friends, from the title slide |
-| `img/photo/*.webp` | Real photos (backgrounds removed) for avocado, banana, cabbage, citrus, dragon fruit, eggplant, guava, lilikoʻi, lychee, mango, pumpkin and tomato. Openly licensed (Wikimedia Commons, rawpixel CC0); credits are on the Grown-ups page. |
+| `img/photo/*.webp` | Real photos (backgrounds removed) for all 21 foods: openly licensed ones from Wikimedia Commons and rawpixel (CC0), plus 9 supplied by the team. Credits are on the Grown-ups page. |
 
 ## Version history
 - **V4:** choose a language on the first screen; seven languages with instant switching; vendor questions in English with translated meaning. Real photos for 12 foods.
@@ -43,3 +43,4 @@ All wording lives in `lang.js` so the team can review or adjust it.
   Would You Rather Eat (1 required); prize is now picking a food from the market.
 - **V2:** food illustrations, aligned badges, voice settings.
 - **V1:** first playable prototype.
+- **V4.2:** the 9 removed foods are back with team-supplied photos (ʻulu, kalo, ʻuala, papaya, pineapple, starfruit, cucumber, green beans, lettuce). Foods with Hawaiian names show the Hawaiian name first (ʻUlu, Kalo, ʻUala, Maiʻa, Lilikoʻi), with the everyday name below in smaller, regular text.

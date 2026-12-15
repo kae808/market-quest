@@ -1,4 +1,4 @@
-// Real food photos from Wikimedia Commons and rawpixel (via Openverse). Backgrounds removed for the game.
+// Real food photos from Wikimedia Commons, rawpixel (via Openverse) and the Hurricane Cats team. Backgrounds removed for the game.
 // Credits show on the Grown-ups page. Add a food here + img/photo/<id>.webp to swap its drawing for a photo.
 window.MQ_PHOTOS = {
  "avocado": {
@@ -29,6 +29,13 @@ window.MQ_PHOTOS = {
   "source": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
   "note": "background removed, cropped"
  },
+ "cucumber": {
+  "title": "",
+  "author": "Photo supplied by the Hurricane Cats team",
+  "license": "",
+  "source": "",
+  "note": "background removed, cropped"
+ },
  "dragonfruit": {
   "title": "Pitaya cross section ed2.jpg",
   "author": "SMasters",
@@ -43,11 +50,32 @@ window.MQ_PHOTOS = {
   "source": "https://www.rawpixel.com/image/5965683/photo-image-background-public-domain-plant",
   "note": "background removed, cropped"
  },
+ "greenbeans": {
+  "title": "",
+  "author": "Photo supplied by the Hurricane Cats team",
+  "license": "",
+  "source": "",
+  "note": "background removed, cropped"
+ },
  "guava": {
   "title": "Guava pink fruit.jpg",
   "author": "Ivar Leidus",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg",
+  "note": "background removed, cropped"
+ },
+ "kalo": {
+  "title": "",
+  "author": "Photo supplied by the Hurricane Cats team",
+  "license": "",
+  "source": "",
+  "note": "background removed, cropped"
+ },
+ "lettuce": {
+  "title": "",
+  "author": "Photo supplied by the Hurricane Cats team",
+  "license": "",
+  "source": "",
   "note": "background removed, cropped"
  },
  "lilikoi": {
@@ -71,6 +99,20 @@ window.MQ_PHOTOS = {
   "source": "https://commons.wikimedia.org/wiki/File:Mango_(1).jpg",
   "note": "background removed, cropped"
  },
+ "papaya": {
+  "title": "",
+  "author": "Photo supplied by the Hurricane Cats team",
+  "license": "",
+  "source": "",
+  "note": "background removed, cropped"
+ },
+ "pineapple": {
+  "title": "",
+  "author": "Photo supplied by the Hurricane Cats team",
+  "license": "",
+  "source": "",
+  "note": "background removed, cropped"
+ },
  "pumpkin": {
   "title": "Pumpkin white background",
   "author": "rawpixel.com",
@@ -78,11 +120,32 @@ window.MQ_PHOTOS = {
   "source": "https://www.rawpixel.com/image/6028737/photo-image-background-public-domain-white",
   "note": "background removed, cropped"
  },
+ "starfruit": {
+  "title": "",
+  "author": "Photo supplied by the Hurricane Cats team",
+  "license": "",
+  "source": "",
+  "note": "background removed, cropped"
+ },
  "tomato": {
   "title": "Tomato je.jpg",
   "author": "Softeis",
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "note": "background removed, cropped"
+ },
+ "uala": {
+  "title": "",
+  "author": "Photo supplied by the Hurricane Cats team",
+  "license": "",
+  "source": "",
+  "note": "background removed, cropped"
+ },
+ "ulu": {
+  "title": "",
+  "author": "Photo supplied by the Hurricane Cats team",
+  "license": "",
+  "source": "",
   "note": "background removed, cropped"
  }
 };
