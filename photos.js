@@ -1,4 +1,4 @@
-// Real food photos from Wikimedia Commons. Backgrounds removed for the game.
+// Real food photos from Wikimedia Commons and rawpixel (via Openverse). Backgrounds removed for the game.
 // Credits show on the Grown-ups page. Add a food here + img/photo/<id>.webp to swap its drawing for a photo.
 window.MQ_PHOTOS = {
  "avocado": {
@@ -6,6 +6,13 @@ window.MQ_PHOTOS = {
   "author": "Wilfredo Rodríguez (Wilfredor)",
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Persea_americana_from_Canadian_supermarket.jpg",
+  "note": "background removed, cropped"
+ },
+ "banana": {
+  "title": "Free bunch banana white background",
+  "author": "rawpixel.com",
+  "license": "CC0 1.0 (public domain)",
+  "source": "https://www.rawpixel.com/image/5902390/photo-image-public-domain-plant-fruit",
   "note": "background removed, cropped"
  },
  "cabbage": {
@@ -29,6 +36,13 @@ window.MQ_PHOTOS = {
   "source": "https://commons.wikimedia.org/wiki/File:Pitaya_cross_section_ed2.jpg",
   "note": "background removed, cropped"
  },
+ "eggplant": {
+  "title": "Eggplant Or Aubergine Vegetable White",
+  "author": "rawpixel.com",
+  "license": "CC0 1.0 (public domain)",
+  "source": "https://www.rawpixel.com/image/5965683/photo-image-background-public-domain-plant",
+  "note": "background removed, cropped"
+ },
  "guava": {
   "title": "Guava pink fruit.jpg",
   "author": "Ivar Leidus",
@@ -43,11 +57,25 @@ window.MQ_PHOTOS = {
   "source": "https://commons.wikimedia.org/wiki/File:Passiflora_edulis_fruit_on_white_background.jpg",
   "note": "background removed, cropped"
  },
+ "lychee": {
+  "title": "Closeup lychee fruit white background",
+  "author": "rawpixel.com",
+  "license": "CC0 1.0 (public domain)",
+  "source": "https://www.rawpixel.com/image/6021902/photo-image-background-public-domain-plant",
+  "note": "background removed, cropped"
+ },
  "mango": {
   "title": "Mango (1).jpg",
   "author": "Renee Comet (Photographer)",
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Mango_(1).jpg",
+  "note": "background removed, cropped"
+ },
+ "pumpkin": {
+  "title": "Pumpkin white background",
+  "author": "rawpixel.com",
+  "license": "CC0 1.0 (public domain)",
+  "source": "https://www.rawpixel.com/image/6028737/photo-image-background-public-domain-white",
   "note": "background removed, cropped"
  },
  "tomato": {
