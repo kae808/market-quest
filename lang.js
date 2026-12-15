@@ -57,7 +57,7 @@ en: {
  vendorsH: "For vendors", vendorsT: "Families arrive at your stall ready to ask about what you grow. Each challenge takes under a minute of your time.",
  privacyH: "Privacy", privacyT: "Progress stays on this device. Nothing is sent anywhere.", erase: "Erase progress",
  langH: "Choose a language", langNote: "Questions for vendors stay in English, with the meaning shown in your language.",
- photosH: "Photo credits", photosT: "Food photos come from Wikimedia Commons and are used under their open licenses.",
+ photosH: "Photo credits", photosT: "Food photos come from Wikimedia Commons and rawpixel and are used under their open licenses.",
  earned: "earned", notYet: "not yet earned"
 },
 ja: {
@@ -116,7 +116,7 @@ ja: {
  vendorsH: "出店者の方へ", vendorsT: "お子さんが、育てたものについて質問しにお店をたずねます。1つのチャレンジにかかるお時間は1分以内です。",
  privacyH: "プライバシー", privacyT: "進みぐあいはこの端末の中だけに保存され、どこにも送信されません。", erase: "進みぐあいを消す",
  langH: "ことばをえらぶ", langNote: "お店の人への質問は英語のまま表示し、意味を日本語で説明します。",
- photosH: "写真のクレジット", photosT: "食べものの写真はウィキメディア・コモンズのもので、各オープンライセンスにしたがって使用しています。",
+ photosH: "写真のクレジット", photosT: "食べものの写真はウィキメディア・コモンズとrawpixelのもので、各オープンライセンスにしたがって使用しています。",
  earned: "ゲット", notYet: "まだ"
 },
 ko: {
@@ -175,7 +175,7 @@ ko: {
  vendorsH: "상인분들께", vendorsT: "아이들이 직접 기른 것에 대해 물어보러 가게를 찾아갑니다. 도전 하나에 1분도 걸리지 않아요.",
  privacyH: "개인정보", privacyT: "진행 상황은 이 기기에만 저장되며 어디에도 전송되지 않습니다.", erase: "진행 상황 지우기",
  langH: "언어를 골라 봐", langNote: "상인에게 하는 질문은 영어 그대로 보여 주고, 뜻을 한국어로 알려 줘요.",
- photosH: "사진 출처", photosT: "음식 사진은 위키미디어 공용에서 가져왔으며 각 공개 라이선스에 따라 사용합니다.",
+ photosH: "사진 출처", photosT: "음식 사진은 위키미디어 공용과 rawpixel에서 가져왔으며 각 공개 라이선스에 따라 사용합니다.",
  earned: "획득", notYet: "아직"
 },
 "zh-Hans": {
@@ -234,7 +234,7 @@ ko: {
  vendorsH: "致摊主", vendorsT: "孩子们会带着问题来到您的摊位，了解您种的东西。每个挑战只占用您不到一分钟。",
  privacyH: "隐私", privacyT: "游戏进度只保存在这台设备上，不会发送到任何地方。", erase: "清除进度",
  langH: "选择语言", langNote: "向摊主提的问题保留英语原文，并用中文说明意思。",
- photosH: "照片来源", photosT: "食物照片来自维基共享资源（Wikimedia Commons），按各自的开放许可使用。",
+ photosH: "照片来源", photosT: "食物照片来自维基共享资源（Wikimedia Commons）和 rawpixel，按各自的开放许可使用。",
  earned: "已获得", notYet: "未获得"
 },
 "zh-Hant": {
@@ -293,7 +293,7 @@ ko: {
  vendorsH: "致檔主", vendorsT: "小朋友會帶着問題來到您的檔口，了解您出產的食物。每個挑戰只佔用您不到一分鐘。",
  privacyH: "私隱", privacyT: "遊戲進度只會儲存在這部裝置上，不會傳送到任何地方。", erase: "清除進度",
  langH: "選擇語言", langNote: "向檔主提的問題保留英文原文，並用中文說明意思。",
- photosH: "相片來源", photosT: "食物相片來自維基共享資源（Wikimedia Commons），按各自的開放授權使用。",
+ photosH: "相片來源", photosT: "食物相片來自維基共享資源（Wikimedia Commons）和 rawpixel，按各自的開放授權使用。",
  earned: "已獲得", notYet: "未獲得"
 },
 fr: {
@@ -352,7 +352,7 @@ fr: {
  vendorsH: "Pour les marchands", vendorsT: "Des familles viennent à votre stand pour poser des questions sur vos produits. Chaque défi vous prend moins d’une minute.",
  privacyH: "Confidentialité", privacyT: "La progression reste sur cet appareil. Rien n’est envoyé ailleurs.", erase: "Effacer la progression",
  langH: "Choisis ta langue", langNote: "Les questions pour les marchands restent en anglais, avec leur sens expliqué dans ta langue.",
- photosH: "Crédits photos", photosT: "Les photos d’aliments proviennent de Wikimedia Commons et sont utilisées selon leurs licences libres.",
+ photosH: "Crédits photos", photosT: "Les photos d’aliments proviennent de Wikimedia Commons et de rawpixel, et sont utilisées selon leurs licences libres.",
  earned: "gagné", notYet: "pas encore"
 },
 es: {
@@ -411,7 +411,7 @@ es: {
  vendorsH: "Para vendedores", vendorsT: "Las familias llegan a su puesto con ganas de preguntar sobre lo que cultiva. Cada reto le toma menos de un minuto.",
  privacyH: "Privacidad", privacyT: "El progreso se guarda solo en este dispositivo. No se envía a ningún lado.", erase: "Borrar progreso",
  langH: "Elige tu idioma", langNote: "Las preguntas para los vendedores se quedan en inglés, con su significado en tu idioma.",
- photosH: "Créditos de las fotos", photosT: "Las fotos de alimentos provienen de Wikimedia Commons y se usan según sus licencias abiertas.",
+ photosH: "Créditos de las fotos", photosT: "Las fotos de alimentos provienen de Wikimedia Commons y rawpixel, y se usan según sus licencias abiertas.",
  earned: "ganada", notYet: "todavía no"
 }
 };

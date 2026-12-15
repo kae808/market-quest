@@ -30,14 +30,14 @@ All wording lives in `lang.js` so the team can review or adjust it.
 |---|---|
 | `index.html` | The game: screens, styles and logic |
 | `lang.js` | Every word the player sees, in all seven languages, plus food names |
-| `photos.js` | List of real food photos in `img/photo/` and their credits (drawings are used where there is no photo) |
+| `photos.js` | List of the real food photos in `img/photo/` and their credits |
 | `img/title.webp` | Title art from the presentation's first slide |
 | `img/*-cheer.webp` | The four friends, from the title slide |
 | `img/photo/*.webp` | Real photos (backgrounds removed) for avocado, banana, cabbage, citrus, dragon fruit, eggplant, guava, lilikoʻi, lychee, mango, pumpkin and tomato. Openly licensed (Wikimedia Commons, rawpixel CC0); credits are on the Grown-ups page. |
-| `img/food/*.svg` | Food illustrations. Replace a file with your own art of the same name to swap it. |
 
 ## Version history
-- **V4:** choose a language on the first screen; seven languages with instant switching; vendor questions in English with translated meaning. Real photos for 12 foods; drawings for the rest until clear photos are found or taken by the team.
+- **V4:** choose a language on the first screen; seven languages with instant switching; vendor questions in English with translated meaning. Real photos for 12 foods.
+- **V4.1:** the game uses only real photos: foods without a clear, free photo (and their drawings) were removed, and the Would You Rather Eat pairs now use photographed foods.
 - **V3:** title-slide art and colors; story intro; caregiver "before you start" note; larger text; audio removed;
   more Local Lookout foods (ginger out); sweet potato naming; better kalo; 3 grower questions; clearer Sense Explorer steps;
   Would You Rather Eat (1 required); prize is now picking a food from the market.

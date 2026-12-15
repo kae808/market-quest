@@ -111,12 +111,12 @@ ul{padding-left:1.2em}li{margin:.35em 0}
 const LANGS=window.MQ_LANGS, FOODN=window.MQ_FOOD, PHOTOS=window.MQ_PHOTOS||{};
 const AVK=["farmer","rancher","fisher","hunter"];
 const av=k=>`img/${k}-cheer.webp`;
-const FOOD=["ulu","kalo","papaya","banana","lilikoi","avocado","mango","uala","pineapple","starfruit","lychee","citrus","tomato","cucumber","greenbeans","eggplant","cabbage","pumpkin","lettuce","dragonfruit"];
+const FOOD=["lilikoi","avocado","mango","banana","lychee","citrus","guava","dragonfruit","tomato","eggplant","cabbage","pumpkin"];
 // A real photo (img/photo/<id>.webp, listed in photos.js) is used when there is one; otherwise the drawing.
-const pic=id=>`<img src="${PHOTOS[id]?`img/photo/${id}.webp`:`img/food/${id}.svg`}" alt="" loading="lazy">`;
+const pic=id=>`<img src="img/photo/${id}.webp" alt="" loading="lazy">`;
 const STN=[{id:"s1",c:"#d64545",ic:"leaf"},{id:"s2",c:"#d85312",ic:"talk"},{id:"s3",c:"#4c9a3a",ic:"nose"},{id:"s4",c:"#7a5bb5",ic:"bowl"}];
 const QS=["What is your favorite thing to grow or harvest?","How do you like to eat it?","Where is your farm?"];
-const WYR=[["papaya","banana"],["mango","lychee"],["lemon","lime"],["lilikoi","guava"]];
+const WYR=[["mango","lychee"],["lilikoi","guava"],["banana","dragonfruit"],["pumpkin","eggplant"]];
 const KEY="mq-save-v3";
 const fresh=lang=>({screen:"home",lang:lang||S.lang,langChosen:!!lang,av:null,name:"",done:{},found:[],who:null,qs:[],ok2:false,local3:false,senses:[],words:[],wyr:{},prize:null});
 let S={lang:null};S=fresh(null);
@@ -241,6 +241,7 @@ document.getElementById("homeBtn").onclick=()=>go("home");
 document.getElementById("langSel").onchange=e=>{S.lang=e.target.value;S.langChosen=true;if(S.screen==="lang")S.screen=S.prev||"home";keep()};
 document.getElementById("adultBtn").onclick=()=>go("adults");
 // Older saves stored foods and answers as numbers or English words; clear those so nothing breaks
+S.found=(S.found||[]).filter(x=>typeof x!=="string"||FOOD.includes(x));if(S.prize&&S.prize!=="other"&&!FOOD.includes(S.prize))S.prize=null;
 if(S.found.some(x=>typeof x!=="string")||typeof S.who==="string"||S.senses.some(x=>typeof x!=="number")||(S.prize!==null&&S.prize!=="other"&&!FOODN[S.prize])){S=fresh(S.lang)}
 if(!S.langChosen)S.screen="lang";
 render();
