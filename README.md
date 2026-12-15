@@ -37,8 +37,8 @@ All wording lives in `lang.js` so the team can review or adjust it.
 
 ## Version history
 - **V4.2:** the 9 removed foods are back with team-supplied photos (ʻulu, kalo, ʻuala, papaya, pineapple, starfruit, cucumber, green beans, lettuce). Foods with Hawaiian names show the Hawaiian name first (ʻUlu, Kalo, ʻUala, Maiʻa, Lilikoʻi), with the everyday name below in smaller, regular text.
-- **V4:** choose a language on the first screen; seven languages with instant switching; vendor questions in English with translated meaning. Real photos for 12 foods.
 - **V4.1:** the game uses only real photos: foods without a clear, free photo (and their drawings) were removed, and the Would You Rather Eat pairs now use photographed foods.
+- **V4:** choose a language on the first screen; seven languages with instant switching; vendor questions in English with translated meaning. Real photos for 12 foods.
 - **V3:** title-slide art and colors; story intro; caregiver "before you start" note; larger text; audio removed;
   more Local Lookout foods (ginger out); sweet potato naming; better kalo; 3 grower questions; clearer Sense Explorer steps;
   Would You Rather Eat (1 required); prize is now picking a food from the market.
